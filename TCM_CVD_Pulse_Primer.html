@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TCM Pulse & Cardiovascular Risk — A Visual Primer</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans:wght@300;400;500&family=Noto+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0d1117;
+  --paper: #f7f4ef;
+  --paper2: #ece8e0;
+  --red: #c0392b;
+  --red-l: #f5e0de;
+  --amber: #b05a00;
+  --amber-l: #fdf0e0;
+  --teal: #0e6655;
+  --teal-l: #dff0ec;
+  --indigo: #1a2e6b;
+  --indigo-l: #dde4f5;
+  --purple: #6b1f7c;
+  --purple-l: #f0e0f5;
+  --muted: #6b6156;
+  --border: #ccc5b8;
+  --gold: #c9a227;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans',sans-serif;background:var(--paper);color:var(--ink);font-size:14px;line-height:1.7}
+
+/* ── COVER ── */
+.cover{
+  min-height:100vh;background:var(--ink);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;padding:60px 40px;
+  position:relative;overflow:hidden;
+}
+.cover-pulse-bg{
+  position:absolute;inset:0;opacity:0.06;
+  background:repeating-linear-gradient(90deg,transparent,transparent 120px,#fff 120px,#fff 121px);
+}
+.cover-eyebrow{
+  font-family:'Noto Sans Mono',monospace;font-size:11px;letter-spacing:4px;
+  color:var(--gold);text-transform:uppercase;margin-bottom:20px;position:relative;
+}
+.cover h1{
+  font-family:'Noto Serif SC',serif;font-size:clamp(42px,7vw,88px);
+  font-weight:900;color:#fff;text-align:center;line-height:1.05;position:relative;
+  letter-spacing:-1px;
+}
+.cover h1 em{color:var(--gold);font-style:normal}
+.cover-sub{
+  font-size:16px;color:#8a96a8;margin-top:18px;text-align:center;
+  max-width:520px;position:relative;font-weight:300;
+}
+.cover-tags{
+  display:flex;gap:10px;margin-top:36px;flex-wrap:wrap;
+  justify-content:center;position:relative;
+}
+.cover-tag{
+  border:1px solid #ffffff22;color:#8a96a8;padding:5px 14px;
+  font-size:11px;letter-spacing:1px;font-family:'Noto Sans Mono',monospace;
+}
+/* Animated ECG line */
+.ecg-wrap{position:absolute;bottom:0;left:0;right:0;height:120px;opacity:0.15}
+.ecg-wrap svg{width:100%;height:100%}
+
+/* ── LAYOUT ── */
+.page{max-width:980px;margin:0 auto;padding:70px 40px}
+.section{margin-bottom:90px}
+hr.div{border:none;border-top:1px solid var(--border);margin:60px 0}
+
+/* ── SECTION LABELS ── */
+.eyebrow{
+  font-family:'Noto Sans Mono',monospace;font-size:10px;letter-spacing:3px;
+  text-transform:uppercase;color:var(--red);margin-bottom:8px;
+  display:flex;align-items:center;gap:10px;
+}
+.eyebrow::after{content:'';flex:1;height:1px;background:var(--border)}
+h2{
+  font-family:'Noto Serif SC',serif;font-size:clamp(26px,4vw,42px);
+  font-weight:700;margin-bottom:24px;line-height:1.15;
+}
+h3{font-family:'Noto Serif SC',serif;font-size:20px;font-weight:700;margin-bottom:10px}
+p{margin-bottom:14px;color:#1e1e1e;max-width:680px}
+p.wide{max-width:100%}
+
+/* ── CALLOUT ── */
+.callout{
+  border-left:4px solid var(--red);background:var(--red-l);
+  padding:18px 22px;margin:24px 0;border-radius:0 6px 6px 0;
+}
+.callout.amber{border-color:var(--amber);background:var(--amber-l)}
+.callout.teal{border-color:var(--teal);background:var(--teal-l)}
+.callout.indigo{border-color:var(--indigo);background:var(--indigo-l)}
+.callout-lbl{
+  font-family:'Noto Sans Mono',monospace;font-size:10px;letter-spacing:2px;
+  text-transform:uppercase;margin-bottom:6px;color:var(--red);
+}
+.callout.amber .callout-lbl{color:var(--amber)}
+.callout.teal  .callout-lbl{color:var(--teal)}
+.callout.indigo .callout-lbl{color:var(--indigo)}
+.callout p{margin:0;max-width:100%}
+
+/* ── PULSE TYPE CARDS ── */
+.pulse-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin:28px 0}
+.pulse-card{
+  background:#fff;border:1px solid var(--border);border-radius:10px;
+  padding:22px;position:relative;overflow:hidden;
+  transition:transform .2s,box-shadow .2s;
+}
+.pulse-card:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(0,0,0,.07)}
+.pulse-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px}
+.pc-wiry    ::before,.pc-wiry    .pulse-card::before{background:linear-gradient(90deg,#c0392b,#e74c3c)}
+.pc-slippery::before,.pc-slippery.pulse-card::before{background:linear-gradient(90deg,#0e6655,#27ae60)}
+.pc-surging ::before,.pc-surging .pulse-card::before{background:linear-gradient(90deg,#b05a00,#e67e22)}
+.pc-thready ::before,.pc-thready .pulse-card::before{background:linear-gradient(90deg,#1a2e6b,#2980b9)}
+.pc-rapid   ::before,.pc-rapid   .pulse-card::before{background:linear-gradient(90deg,#6b1f7c,#9b59b6)}
+.pc-normal  ::before,.pc-normal  .pulse-card::before{background:linear-gradient(90deg,#555,#888)}
+
+.pc-wiry   .pulse-card::before,.pc-wiry.pulse-card::before{background:linear-gradient(90deg,#c0392b,#e74c3c)}
+.pc-slippery.pulse-card::before{background:linear-gradient(90deg,#0e6655,#27ae60)}
+.pc-surging.pulse-card::before{background:linear-gradient(90deg,#b05a00,#e67e22)}
+.pc-thready.pulse-card::before{background:linear-gradient(90deg,#1a2e6b,#2980b9)}
+.pc-rapid.pulse-card::before{background:linear-gradient(90deg,#6b1f7c,#9b59b6)}
+.pc-normal.pulse-card::before{background:linear-gradient(90deg,#555,#888)}
+
+.pulse-chinese{
+  font-family:'Noto Serif SC',serif;font-size:32px;font-weight:900;
+  margin-bottom:2px;line-height:1;
+}
+.pulse-pinyin{font-family:'Noto Sans Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--muted);margin-bottom:12px}
+.pulse-name-en{font-size:15px;font-weight:500;margin-bottom:10px}
+.pulse-cvd-risk{
+  display:inline-block;font-family:'Noto Sans Mono',monospace;
+  font-size:10px;letter-spacing:2px;padding:3px 10px;border-radius:3px;
+  margin-bottom:14px;text-transform:uppercase;
+}
+.risk-critical{background:#fde;color:#c0392b}
+.risk-high{background:#fef0e0;color:#b05a00}
+.risk-moderate{background:#dff0ec;color:#0e6655}
+.risk-baseline{background:#e8e8f5;color:#1a2e6b}
+.pulse-desc{font-size:13px;color:var(--muted);margin-bottom:14px;font-style:italic}
+.pulse-params{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.param-tag{
+  font-family:'Noto Sans Mono',monospace;font-size:10px;padding:3px 8px;
+  background:var(--paper2);border-radius:3px;color:var(--muted);
+}
+.param-tag.up{background:#fde;color:#c0392b}
+.param-tag.dn{background:#dff0ec;color:#0e6655}
+
+/* ── PATHWAY DIAGRAM (CSS only) ── */
+.pathway{
+  background:var(--ink);border-radius:12px;padding:40px;margin:28px 0;
+  position:relative;overflow:hidden;
+}
+.pathway::before{
+  content:'';position:absolute;top:-80px;right:-80px;width:260px;height:260px;
+  border-radius:50%;background:radial-gradient(circle,#c0392b18,transparent 70%);
+}
+.pathway-row{display:flex;align-items:flex-start;gap:0;margin-bottom:0}
+.pathway-step{
+  flex:1;background:#141a24;border:1px solid #222d40;border-right:none;
+  padding:20px 16px;position:relative;
+}
+.pathway-step:first-child{border-radius:8px 0 0 8px}
+.pathway-step:last-child{border-radius:0 8px 8px 0;border-right:1px solid #222d40}
+.pathway-step::after{
+  content:'→';position:absolute;right:-14px;top:50%;transform:translateY(-50%);
+  font-size:16px;color:#334;z-index:2;background:var(--ink);padding:2px 3px;
+}
+.pathway-step:last-child::after{display:none}
+.ps-num{font-family:'Noto Sans Mono',monospace;font-size:10px;color:var(--red);margin-bottom:4px}
+.ps-title{font-size:13px;font-weight:500;color:#e0e8f0;margin-bottom:6px}
+.ps-detail{font-size:11px;color:#4a5a70;line-height:1.5}
+
+/* ── BIOMARKER TABLE ── */
+.bio-table{width:100%;border-collapse:collapse;margin:24px 0;font-size:13px}
+.bio-table th{
+  font-family:'Noto Sans Mono',monospace;font-size:9px;letter-spacing:2px;
+  text-transform:uppercase;padding:10px 12px;background:var(--ink);color:#8a96a8;
+  font-weight:400;text-align:left;
+}
+.bio-table td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+.bio-table tr:nth-child(even) td{background:var(--paper2)}
+.bt-pulse-name{font-family:'Noto Serif SC',serif;font-size:18px;font-weight:900}
+.bt-arrow-up{color:var(--red);font-weight:700}
+.bt-arrow-dn{color:var(--teal);font-weight:700}
+.bt-arrow-neutral{color:var(--muted)}
+.risk-pill{
+  display:inline-block;font-family:'Noto Sans Mono',monospace;font-size:9px;
+  padding:2px 7px;border-radius:2px;letter-spacing:1px;
+}
+.rp-crit{background:#c0392b;color:#fff}
+.rp-high{background:#e67e22;color:#fff}
+.rp-mod{background:#27ae60;color:#fff}
+.rp-base{background:#7f8c8d;color:#fff}
+
+/* ── WAVEFORM SVGs ── */
+.waveform-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:24px 0}
+.waveform-card{background:#fff;border:1px solid var(--border);border-radius:8px;padding:16px 16px 12px}
+.wf-label{font-family:'Noto Sans Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--muted);margin-bottom:8px;text-transform:uppercase}
+.wf-chinese{font-family:'Noto Serif SC',serif;font-size:20px;font-weight:900;line-height:1}
+.wf-risk-badge{margin-top:8px}
+
+/* ── CFPWV RISK GAUGE ── */
+.gauge-wrap{background:#fff;border:1px solid var(--border);border-radius:10px;padding:28px;margin:24px 0}
+.gauge-title{font-family:'Noto Sans Mono',monospace;font-size:10px;letter-spacing:3px;color:var(--muted);margin-bottom:16px;text-transform:uppercase}
+.gauge-bar{height:32px;border-radius:6px;background:linear-gradient(90deg,#27ae60 0%,#f1c40f 30%,#e67e22 60%,#c0392b 100%);position:relative;margin-bottom:20px}
+.gauge-marker{position:absolute;top:-6px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center}
+.gauge-marker .gm-line{width:2px;height:46px;background:var(--ink)}
+.gauge-marker .gm-label{font-family:'Noto Sans Mono',monospace;font-size:9px;color:var(--ink);margin-top:4px;white-space:nowrap;background:#fff;padding:1px 4px;border-radius:2px}
+.gauge-zones{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.gz{padding:10px;border-radius:6px;text-align:center}
+.gz-title{font-family:'Noto Sans Mono',monospace;font-size:9px;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.gz-val{font-family:'Noto Serif SC',serif;font-size:18px;font-weight:900;margin-bottom:2px}
+.gz-desc{font-size:11px;color:var(--muted)}
+.gz1{background:#dff0ec}.gz1 .gz-title{color:var(--teal)}.gz1 .gz-val{color:var(--teal)}
+.gz2{background:#fef9e0}.gz2 .gz-title{color:#a07000}.gz2 .gz-val{color:#a07000}
+.gz3{background:#fef0e0}.gz3 .gz-title{color:var(--amber)}.gz3 .gz-val{color:var(--amber)}
+.gz4{background:#fde}.gz4 .gz-title{color:var(--red)}.gz4 .gz-val{color:var(--red)}
+
+/* ── MAPPING GRID ── */
+.map-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}
+.map-card{background:#fff;border:1px solid var(--border);border-radius:8px;padding:18px}
+.map-card h4{font-size:13px;font-weight:500;margin-bottom:10px;color:var(--muted);font-family:'Noto Sans Mono',monospace;letter-spacing:1px}
+.map-item{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px dashed var(--border);font-size:12px}
+.map-item:last-child{border-bottom:none}
+.mi-left{font-family:'Noto Serif SC',serif;font-size:16px;font-weight:700}
+.mi-right{color:var(--muted);text-align:right;max-width:200px;line-height:1.3}
+
+/* ── CITATION ── */
+.cite-block{
+  background:var(--paper2);border:1px solid var(--border);border-radius:8px;
+  padding:20px;margin:20px 0;
+}
+.cite-block h4{
+  font-family:'Noto Sans Mono',monospace;font-size:10px;letter-spacing:3px;
+  color:var(--muted);text-transform:uppercase;margin-bottom:12px;
+}
+.cite-entry{font-size:12px;margin-bottom:8px;line-height:1.5;padding-left:20px;position:relative;color:var(--muted)}
+.cite-entry::before{content:'•';position:absolute;left:6px;color:var(--red)}
+.cite-entry strong{color:var(--ink)}
+.cite-entry em{color:var(--muted)}
+
+/* ── FOOTER ── */
+.footer{background:var(--ink);color:#4a5a70;padding:40px;text-align:center;font-family:'Noto Sans Mono',monospace;font-size:11px;letter-spacing:1px}
+.footer strong{color:#6a7a90;display:block;margin-bottom:10px;font-size:13px}
+
+/* ── TOC ── */
+.toc{background:var(--paper2);border:1px solid var(--border);border-radius:10px;padding:28px 32px;margin:40px 0}
+.toc-title{font-family:'Noto Sans Mono',monospace;font-size:10px;letter-spacing:4px;color:var(--muted);margin-bottom:16px;text-transform:uppercase}
+.toc-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 28px}
+.toc-list li a{text-decoration:none;color:var(--ink);font-size:13px;display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px dashed var(--border);transition:color .2s}
+.toc-list li a:hover{color:var(--red)}
+.toc-num{font-family:'Noto Sans Mono',monospace;font-size:10px;color:var(--red);min-width:22px}
+
+@media(max-width:640px){
+  .page{padding:40px 16px}
+  .toc-list,.map-grid{grid-template-columns:1fr}
+  .pathway-row{flex-direction:column}
+  .pathway-step{border-right:1px solid #222d40;border-bottom:none;border-radius:0}
+  .pathway-step:first-child{border-radius:8px 8px 0 0}
+  .pathway-step:last-child{border-radius:0 0 8px 8px}
+  .pathway-step::after{content:'↓';right:auto;left:50%;top:auto;bottom:-14px;transform:translateX(-50%)}
+  .gauge-zones{grid-template-columns:1fr 1fr}
+  .waveform-row{grid-template-columns:1fr}
+  .pulse-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-pulse-bg"></div>
+  <div class="cover-eyebrow">Visual Primer · Cardiovascular Research</div>
+  <h1>TCM Pulse<br><em>& Cardiac Risk</em></h1>
+  <p class="cover-sub">How ancient pulse diagnosis maps to measurable cardiovascular biomarkers — and what it means for vascular age prediction</p>
+  <div class="cover-tags">
+    <span class="cover-tag">弦脉 Wiry</span>
+    <span class="cover-tag">滑脉 Slippery</span>
+    <span class="cover-tag">洪脉 Surging</span>
+    <span class="cover-tag">细脉 Thready</span>
+    <span class="cover-tag">cfPWV</span>
+    <span class="cover-tag">Augmentation Index</span>
+    <span class="cover-tag">Pulse Pressure</span>
+  </div>
+  <div class="ecg-wrap">
+    <svg viewBox="0 0 960 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <polyline fill="none" stroke="#c0392b" stroke-width="2"
+        points="0,70 60,70 75,70 80,30 88,90 95,10 102,100 110,60 120,70
+                180,70 195,70 200,30 208,90 215,10 222,100 230,60 240,70
+                300,70 315,70 320,30 328,90 335,10 342,100 350,60 360,70
+                420,70 435,70 440,30 448,90 455,10 462,100 470,60 480,70
+                540,70 555,70 560,30 568,90 575,10 582,100 590,60 600,70
+                660,70 675,70 680,30 688,90 695,10 702,100 710,60 720,70
+                780,70 795,70 800,30 808,90 815,10 822,100 830,60 840,70
+                900,70 915,70 920,30 928,90 935,10 942,100 950,60 960,70"/>
+    </svg>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="page">
+
+<div class="toc">
+  <div class="toc-title">Contents</div>
+  <ul class="toc-list">
+    <li><a href="#bridge"><span class="toc-num">01</span>The TCM–Biomedical Bridge</a></li>
+    <li><a href="#mechanism"><span class="toc-num">02</span>Why the Pulse Encodes CVD Risk</a></li>
+    <li><a href="#pulses"><span class="toc-num">03</span>The Five CVD-Relevant Pulse Types</a></li>
+    <li><a href="#waveforms"><span class="toc-num">04</span>Waveform Morphology Visual</a></li>
+    <li><a href="#biomarkers"><span class="toc-num">05</span>Biomarker Correspondence Table</a></li>
+    <li><a href="#pwv"><span class="toc-num">06</span>cfPWV — The Clinical Anchor</a></li>
+    <li><a href="#mapping"><span class="toc-num">07</span>PWDB Field → TCM Category</a></li>
+    <li><a href="#caveats"><span class="toc-num">08</span>Caveats & Research Gaps</a></li>
+    <li><a href="#refs"><span class="toc-num">09</span>Key References</a></li>
+  </ul>
+</div>
+
+<!-- ══ SECTION 1 ══ -->
+<div class="section" id="bridge">
+  <div class="eyebrow">Section 01</div>
+  <h2>The TCM–Biomedical Bridge</h2>
+  <p class="wide">Traditional Chinese Medicine pulse diagnosis (脉诊 màizhěn) has been practised for over 2000 years at the radial artery — exactly where modern PPG and pressure sensors are placed. Both are measuring the same physical object: the arterial pressure waveform. The difference is that TCM uses trained fingertip perception, while biomedical science uses transducers and signal processing.</p>
+
+  <div class="callout teal">
+    <div class="callout-lbl">Core principle</div>
+    <p>The radial artery waveform is shaped by three things: (1) cardiac output — how hard the heart pushes, (2) arterial stiffness — how compliant the vessels are, and (3) peripheral resistance — how much the downstream vasculature resists flow. TCM pulse types are qualitative descriptions of variations in these same three parameters. The biomedical h-series features you already extract directly quantify them.</p>
+  </div>
+
+  <p>The eight dimensions of TCM pulse assessment formalised by Zhou Xuehai (1856–1906) — depth, rate, regularity, width, length, smoothness, stiffness, and strength — each have measurable counterparts in the arterial waveform. For cardiovascular risk specifically, stiffness, smoothness, width, and rate are the four that matter most.</p>
+</div>
+
+<hr class="div">
+
+<!-- ══ SECTION 2 ══ -->
+<div class="section" id="mechanism">
+  <div class="eyebrow">Section 02</div>
+  <h2>Why the Pulse Encodes CVD Risk</h2>
+  <p>The mechanism linking arterial pulse morphology to cardiovascular risk is well established. As arteries stiffen with age, hypertension, diabetes, or smoking, three things happen simultaneously — and all three are visible in the pulse waveform.</p>
+
+  <div class="pathway">
+    <div class="pathway-row">
+      <div class="pathway-step">
+        <div class="ps-num">CAUSE</div>
+        <div class="ps-title">Arterial Wall Stiffening</div>
+        <div class="ps-detail">Collagen ↑, elastin ↓ from aging, hypertension, metabolic disease. Vessel walls lose elastic recoil.</div>
+      </div>
+      <div class="pathway-step">
+        <div class="ps-num">EFFECT 1</div>
+        <div class="ps-title">Pulse Wave Velocity ↑</div>
+        <div class="ps-detail">Stiffer walls → faster wave propagation → reflected waves return to heart earlier in systole → augmentation of systolic pressure.</div>
+      </div>
+      <div class="pathway-step">
+        <div class="ps-num">EFFECT 2</div>
+        <div class="ps-title">Pulse Pressure ↑</div>
+        <div class="ps-detail">Loss of Windkessel buffering → systolic BP rises, diastolic BP falls → wider pressure swing per beat.</div>
+      </div>
+      <div class="pathway-step">
+        <div class="ps-num">CONSEQUENCE</div>
+        <div class="ps-title">Cardiac Damage</div>
+        <div class="ps-detail">LV works harder against increased afterload → LV hypertrophy, coronary underperfusion, heart failure, stroke.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout amber">
+    <div class="callout-lbl">The Vicious Cycle</div>
+    <p>Arterial stiffness and hypertension form a positive feedback loop. Chronic high BP mechanically damages arterial walls, increasing stiffness. Stiffened arteries fail to buffer systolic pressure, raising BP further. Each cycle accelerates the other — and the pulse waveform reflects both simultaneously.</p>
+  </div>
+</div>
+
+<hr class="div">
+
+<!-- ══ SECTION 3 ══ -->
+<div class="section" id="pulses">
+  <div class="eyebrow">Section 03</div>
+  <h2>The Five CVD-Relevant Pulse Types</h2>
+  <p>Of the 28 classical TCM pulse types, five have robust biomedical evidence linking them to cardiovascular risk. Risk ranking is based on clinical association strength, not TCM severity classification.</p>
+
+  <div class="pulse-grid">
+
+    <!-- WIRY -->
+    <div class="pulse-card pc-wiry" style="border-top:4px solid #c0392b">
+      <div class="pulse-chinese" style="color:#c0392b">弦</div>
+      <div class="pulse-pinyin">XUAN MAI</div>
+      <div class="pulse-name-en">Wiry / String-like Pulse</div>
+      <span class="pulse-cvd-risk risk-critical">★★★★ Highest CVD Risk</span>
+      <p class="pulse-desc">"Like pressing the string of a musical instrument" — tense, straight, long. The TCM description of arterial stiffness.</p>
+      <p style="font-size:12px;color:#333;margin-bottom:8px"><strong>Biomedical mechanism:</strong> Increased arterial stiffness + peripheral resistance. Reflected wave arrives early and merges with forward wave, keeping diastolic pressure elevated. Waveform stays elevated rather than decaying smoothly.</p>
+      <div class="pulse-params">
+        <span class="param-tag up">cfPWV ↑ ≥9 m/s</span>
+        <span class="param-tag up">AI_pct > −20%</span>
+        <span class="param-tag up">H3/H1 ↑</span>
+        <span class="param-tag up">H4/H1 ↑</span>
+        <span class="param-tag dn">H5/H1 ↓</span>
+        <span class="param-tag up">PP ↑ >50 mmHg</span>
+        <span class="param-tag dn">norm_TTP ↓</span>
+      </div>
+    </div>
+
+    <!-- SURGING -->
+    <div class="pulse-card pc-surging" style="border-top:4px solid #b05a00">
+      <div class="pulse-chinese" style="color:#b05a00">洪</div>
+      <div class="pulse-pinyin">HONG MAI</div>
+      <div class="pulse-name-en">Surging / Flooding Pulse</div>
+      <span class="pulse-cvd-risk risk-high">★★★☆ High CVD Risk</span>
+      <p class="pulse-desc">"Like dashing ocean waves — powerful rise, gradual decline." Large amplitude, rapid upstroke, slow fall. High cardiac output state.</p>
+      <p style="font-size:12px;color:#333;margin-bottom:8px"><strong>Biomedical mechanism:</strong> High stroke volume + high cardiac output drives a large, forceful forward wave. Very wide pulse pressure. Peripheral resistance relatively low — wave reflects weakly, so dicrotic features are suppressed.</p>
+      <div class="pulse-params">
+        <span class="param-tag up">PP ↑ >60 mmHg</span>
+        <span class="param-tag up">rise_rate ↑</span>
+        <span class="param-tag dn">H4/H1 ↓</span>
+        <span class="param-tag dn">norm_TTP ↓</span>
+        <span class="param-tag up">s2_systolic ↑</span>
+        <span class="param-tag up">SBP ↑</span>
+      </div>
+    </div>
+
+    <!-- SLIPPERY -->
+    <div class="pulse-card pc-slippery" style="border-top:4px solid #0e6655">
+      <div class="pulse-chinese" style="color:#0e6655">滑</div>
+      <div class="pulse-pinyin">HUA MAI</div>
+      <div class="pulse-name-en">Slippery / Rolling Pulse</div>
+      <span class="pulse-cvd-risk risk-high">★★★☆ High CVD Risk (pathological)</span>
+      <p class="pulse-desc">"Like beads rolling on a plate" — smooth, rounded, effortless flow. Physiological in pregnancy; pathological in CHD and metabolic syndrome.</p>
+      <p style="font-size:12px;color:#333;margin-bottom:8px"><strong>Biomedical mechanism:</strong> Smooth, high-volume forward wave with prominent rebound and suppressed dicrotic notch. Associated with coronary heart disease in clinical studies. The slippery pulse in CHD has significantly higher SBP than healthy controls.</p>
+      <div class="pulse-params">
+        <span class="param-tag up">H5_rebound ↑</span>
+        <span class="param-tag dn">H4/H1 ↓</span>
+        <span class="param-tag up">s_total_area ↑</span>
+        <span class="param-tag up">IPA ↑</span>
+        <span class="param-tag up">rise_rate ↑</span>
+        <span class="param-tag up">SBP ↑ vs controls</span>
+      </div>
+    </div>
+
+    <!-- THREADY -->
+    <div class="pulse-card pc-thready" style="border-top:4px solid #1a2e6b">
+      <div class="pulse-chinese" style="color:#1a2e6b">细</div>
+      <div class="pulse-pinyin">XI MAI</div>
+      <div class="pulse-name-en">Thready / Fine Pulse</div>
+      <span class="pulse-cvd-risk risk-moderate">★★☆☆ Moderate Risk</span>
+      <p class="pulse-desc">"Like a fine thread, barely perceptible." Weak, narrow, low amplitude. Indicates low cardiac output — blood deficiency in TCM.</p>
+      <p style="font-size:12px;color:#333;margin-bottom:8px"><strong>Biomedical mechanism:</strong> Reduced stroke volume and cardiac output. Narrow pulse pressure. Waveform is thin with small amplitude throughout. Associated with heart failure, severe dehydration, shock states.</p>
+      <div class="pulse-params">
+        <span class="param-tag dn">PP ↓ <30 mmHg</span>
+        <span class="param-tag dn">s_total_area ↓</span>
+        <span class="param-tag dn">w_upper_third ↓</span>
+        <span class="param-tag dn">rise_rate ↓</span>
+        <span class="param-tag">MBP normal/low</span>
+      </div>
+    </div>
+
+    <!-- RAPID -->
+    <div class="pulse-card pc-rapid" style="border-top:4px solid #6b1f7c">
+      <div class="pulse-chinese" style="color:#6b1f7c">数</div>
+      <div class="pulse-pinyin">SHUO MAI</div>
+      <div class="pulse-name-en">Rapid Pulse</div>
+      <span class="pulse-cvd-risk risk-moderate">★★☆☆ Moderate Risk (context-dependent)</span>
+      <p class="pulse-desc">More than 90 bpm. Indicates heat, fever, anxiety, or hyperdynamic states. An independent CVD risk marker when chronic.</p>
+      <p style="font-size:12px;color:#333;margin-bottom:8px"><strong>Biomedical mechanism:</strong> Elevated heart rate chronically is an independent predictor of CVD events. Resting tachycardia reduces diastolic filling time, increases cardiac oxygen demand, and is associated with autonomic dysfunction.</p>
+      <div class="pulse-params">
+        <span class="param-tag up">HR_bpm >90</span>
+        <span class="param-tag dn">LVET_ms ↓</span>
+        <span class="param-tag dn">t5_dia ↓</span>
+        <span class="param-tag">norm_TTP varies</span>
+      </div>
+    </div>
+
+    <!-- NORMAL -->
+    <div class="pulse-card pc-normal" style="border-top:4px solid #555">
+      <div class="pulse-chinese" style="color:#555">平</div>
+      <div class="pulse-pinyin">PING MAI</div>
+      <div class="pulse-name-en">Normal / Balanced Pulse</div>
+      <span class="pulse-cvd-risk risk-baseline">Reference Baseline</span>
+      <p class="pulse-desc">"Calm, smooth, soft, regular." All parameters within normal physiological ranges. Used as the comparison group in CVD studies.</p>
+      <p style="font-size:12px;color:#333;margin-bottom:8px"><strong>Biomedical profile:</strong> cfPWV 6–8 m/s, HR 60–80 bpm, PP 30–50 mmHg, AIx < −30%, balanced systolic and diastolic areas, smooth dicrotic wave.</p>
+      <div class="pulse-params">
+        <span class="param-tag">cfPWV 6–8 m/s</span>
+        <span class="param-tag">HR 60–80 bpm</span>
+        <span class="param-tag">PP 30–50 mmHg</span>
+        <span class="param-tag">AIx < −30%</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<hr class="div">
+
+<!-- ══ SECTION 4 ══ -->
+<div class="section" id="waveforms">
+  <div class="eyebrow">Section 04</div>
+  <h2>Waveform Morphology — What Each Pulse Looks Like</h2>
+  <p>The shape of the arterial pulse waveform changes predictably with each pulse type. These SVGs are schematic representations of the normalised pressure waveform (0–1) for each type, with h-series feature points marked.</p>
+
+  <div class="waveform-row">
+
+    <!-- Normal -->
+    <div class="waveform-card">
+      <div class="wf-label">Normal — 平脉</div>
+      <div class="wf-chinese" style="color:#555">平</div>
+      <svg viewBox="0 0 200 80" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:80px;margin-top:8px">
+        <line x1="0" y1="70" x2="200" y2="70" stroke="#ddd" stroke-width="0.5"/>
+        <path d="M5,68 L25,65 L35,40 L50,10 L62,35 L72,52 L80,56 L90,50 L100,54 L130,60 L160,64 L185,67 L195,68" fill="none" stroke="#555" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="50" cy="10" r="3" fill="#555"/>
+        <circle cx="72" cy="52" r="3" fill="#555"/>
+        <circle cx="90" cy="50" r="3" fill="#555"/>
+        <text x="50" y="7" text-anchor="middle" font-size="7" fill="#555" font-family="monospace">H1</text>
+        <text x="72" y="62" text-anchor="middle" font-size="7" fill="#555" font-family="monospace">H3</text>
+        <text x="90" y="46" text-anchor="middle" font-size="7" fill="#555" font-family="monospace">H4</text>
+      </svg>
+      <div class="wf-risk-badge"><span class="risk-pill rp-base">Baseline</span></div>
+      <p style="font-size:11px;color:var(--muted);margin-top:6px">Clear dicrotic notch, visible dicrotic wave, smooth decay</p>
+    </div>
+
+    <!-- Wiry -->
+    <div class="waveform-card">
+      <div class="wf-label">Wiry — 弦脉</div>
+      <div class="wf-chinese" style="color:#c0392b">弦</div>
+      <svg viewBox="0 0 200 80" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:80px;margin-top:8px">
+        <line x1="0" y1="70" x2="200" y2="70" stroke="#ddd" stroke-width="0.5"/>
+        <path d="M5,68 L20,65 L28,30 L42,8 L52,22 L62,42 L70,46 L80,42 L90,46 L110,50 L140,54 L170,58 L195,62" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="42" cy="8" r="3" fill="#c0392b"/>
+        <circle cx="62" cy="42" r="3" fill="#c0392b"/>
+        <circle cx="80" cy="42" r="3" fill="#c0392b"/>
+        <text x="42" y="5" text-anchor="middle" font-size="7" fill="#c0392b" font-family="monospace">H1</text>
+        <text x="62" y="52" text-anchor="middle" font-size="7" fill="#c0392b" font-family="monospace">H3 high</text>
+        <text x="80" y="38" text-anchor="middle" font-size="7" fill="#c0392b" font-family="monospace">H4 high</text>
+      </svg>
+      <div class="wf-risk-badge"><span class="risk-pill rp-crit">Critical</span></div>
+      <p style="font-size:11px;color:var(--muted);margin-top:6px">Notch stays high — H3/H1 ↑. Plateau-like decay. Tense character.</p>
+    </div>
+
+    <!-- Surging -->
+    <div class="waveform-card">
+      <div class="wf-label">Surging — 洪脉</div>
+      <div class="wf-chinese" style="color:#b05a00">洪</div>
+      <svg viewBox="0 0 200 80" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:80px;margin-top:8px">
+        <line x1="0" y1="70" x2="200" y2="70" stroke="#ddd" stroke-width="0.5"/>
+        <path d="M5,68 L18,64 L26,28 L38,5 L48,30 L56,55 L64,62 L80,65 L120,67 L160,68 L195,69" fill="none" stroke="#b05a00" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="38" cy="5" r="3" fill="#b05a00"/>
+        <circle cx="56" cy="55" r="3" fill="#b05a00"/>
+        <circle cx="64" cy="62" r="3" fill="#b05a00"/>
+        <text x="38" y="3" text-anchor="middle" font-size="7" fill="#b05a00" font-family="monospace">H1 tall</text>
+        <text x="56" y="65" text-anchor="middle" font-size="7" fill="#b05a00" font-family="monospace">H3 low</text>
+        <text x="64" y="58" text-anchor="middle" font-size="7" fill="#b05a00" font-family="monospace">H4↓</text>
+      </svg>
+      <div class="wf-risk-badge"><span class="risk-pill rp-high">High</span></div>
+      <p style="font-size:11px;color:var(--muted);margin-top:6px">Tall peak, rapid rise, gradual long decay. H4/H1 ↓. Wide PP.</p>
+    </div>
+
+    <!-- Slippery -->
+    <div class="waveform-card">
+      <div class="wf-label">Slippery — 滑脉</div>
+      <div class="wf-chinese" style="color:#0e6655">滑</div>
+      <svg viewBox="0 0 200 80" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:80px;margin-top:8px">
+        <line x1="0" y1="70" x2="200" y2="70" stroke="#ddd" stroke-width="0.5"/>
+        <path d="M5,68 L22,64 L32,35 L46,8 L58,32 L66,54 L74,58 L82,52 L92,56 L108,60 L140,64 L175,67 L195,68" fill="none" stroke="#0e6655" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="46" cy="8" r="3" fill="#0e6655"/>
+        <circle cx="66" cy="54" r="3" fill="#0e6655"/>
+        <circle cx="82" cy="52" r="3" fill="#0e6655"/>
+        <circle cx="92" cy="56" r="3" fill="#27ae60"/>
+        <text x="46" y="5" text-anchor="middle" font-size="7" fill="#0e6655" font-family="monospace">H1</text>
+        <text x="66" y="64" text-anchor="middle" font-size="7" fill="#0e6655" font-family="monospace">H3 low</text>
+        <text x="92" y="50" text-anchor="middle" font-size="7" fill="#27ae60" font-family="monospace">H5↑</text>
+      </svg>
+      <div class="wf-risk-badge"><span class="risk-pill rp-high">High (CHD)</span></div>
+      <p style="font-size:11px;color:var(--muted);margin-top:6px">Smooth round peak. Suppressed notch, prominent rebound H5.</p>
+    </div>
+
+    <!-- Thready -->
+    <div class="waveform-card">
+      <div class="wf-label">Thready — 细脉</div>
+      <div class="wf-chinese" style="color:#1a2e6b">细</div>
+      <svg viewBox="0 0 200 80" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:80px;margin-top:8px">
+        <line x1="0" y1="70" x2="200" y2="70" stroke="#ddd" stroke-width="0.5"/>
+        <path d="M5,68 L25,66 L35,50 L48,35 L58,48 L66,58 L72,60 L80,58 L86,60 L120,63 L160,65 L190,67 L195,68" fill="none" stroke="#1a2e6b" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="48" cy="35" r="2.5" fill="#1a2e6b"/>
+        <circle cx="66" cy="58" r="2.5" fill="#1a2e6b"/>
+        <text x="48" y="32" text-anchor="middle" font-size="7" fill="#1a2e6b" font-family="monospace">H1 low</text>
+        <text x="66" y="68" text-anchor="middle" font-size="7" fill="#1a2e6b" font-family="monospace">H3</text>
+      </svg>
+      <div class="wf-risk-badge"><span class="risk-pill rp-mod">Moderate</span></div>
+      <p style="font-size:11px;color:var(--muted);margin-top:6px">Low amplitude throughout. Narrow waveform. Small total area.</p>
+    </div>
+
+  </div>
+</div>
+
+<hr class="div">
+
+<!-- ══ SECTION 5 ══ -->
+<div class="section" id="biomarkers">
+  <div class="eyebrow">Section 05</div>
+  <h2>Biomarker Correspondence — The Full Table</h2>
+  <p>Mapping from TCM pulse type to every measurable parameter, including the h-series features already in your feature extraction code and the PWDB clinical fields (cfPWV, AI, PP, HR, LVET).</p>
+
+  <table class="bio-table">
+    <thead>
+      <tr>
+        <th>Pulse</th>
+        <th>cfPWV</th>
+        <th>AI_pct</th>
+        <th>PP (mmHg)</th>
+        <th>HR (bpm)</th>
+        <th>LVET (ms)</th>
+        <th>H3/H1</th>
+        <th>H4/H1</th>
+        <th>H5/H1</th>
+        <th>CVD Evidence</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="bt-pulse-name" style="color:#c0392b">弦</span><br><small style="color:var(--muted)">Wiry</small></td>
+        <td><span class="bt-arrow-up">↑↑</span><br><small>>9 m/s</small></td>
+        <td><span class="bt-arrow-up">↑</span><br><small>>−20%</small></td>
+        <td><span class="bt-arrow-up">↑↑</span><br><small>>55</small></td>
+        <td><span class="bt-arrow-neutral">—</span></td>
+        <td><span class="bt-arrow-dn">↓</span></td>
+        <td><span class="bt-arrow-up">↑↑</span></td>
+        <td><span class="bt-arrow-up">↑↑</span></td>
+        <td><span class="bt-arrow-dn">↓↓</span></td>
+        <td><span class="risk-pill rp-crit">Strongest</span><br><small>Hypertension, stroke, LVH</small></td>
+      </tr>
+      <tr>
+        <td><span class="bt-pulse-name" style="color:#b05a00">洪</span><br><small style="color:var(--muted)">Surging</small></td>
+        <td><span class="bt-arrow-neutral">—/↑</span></td>
+        <td><span class="bt-arrow-dn">↓</span><br><small><−30%</small></td>
+        <td><span class="bt-arrow-up">↑↑↑</span><br><small>>65</small></td>
+        <td><span class="bt-arrow-neutral">—/↑</span></td>
+        <td><span class="bt-arrow-neutral">—</span></td>
+        <td><span class="bt-arrow-neutral">—</span></td>
+        <td><span class="bt-arrow-dn">↓↓</span></td>
+        <td><span class="bt-arrow-neutral">—</span></td>
+        <td><span class="risk-pill rp-high">Strong</span><br><small>Wide PP → MI, organ damage</small></td>
+      </tr>
+      <tr>
+        <td><span class="bt-pulse-name" style="color:#0e6655">滑</span><br><small style="color:var(--muted)">Slippery</small></td>
+        <td><span class="bt-arrow-neutral">—</span></td>
+        <td><span class="bt-arrow-dn">↓</span></td>
+        <td><span class="bt-arrow-up">↑</span></td>
+        <td><span class="bt-arrow-neutral">—/↑</span></td>
+        <td><span class="bt-arrow-neutral">—/↑</span></td>
+        <td><span class="bt-arrow-dn">↓</span></td>
+        <td><span class="bt-arrow-dn">↓</span></td>
+        <td><span class="bt-arrow-up">↑↑</span></td>
+        <td><span class="risk-pill rp-high">Strong (CHD)</span><br><small>71.8% CHD patients hypertensive</small></td>
+      </tr>
+      <tr>
+        <td><span class="bt-pulse-name" style="color:#1a2e6b">细</span><br><small style="color:var(--muted)">Thready</small></td>
+        <td><span class="bt-arrow-neutral">—</span></td>
+        <td><span class="bt-arrow-neutral">—</span></td>
+        <td><span class="bt-arrow-dn">↓↓</span><br><small><30</small></td>
+        <td><span class="bt-arrow-neutral">—</span></td>
+        <td><span class="bt-arrow-neutral">—</span></td>
+        <td><span class="bt-arrow-neutral">—</span></td>
+        <td><span class="bt-arrow-neutral">—</span></td>
+        <td><span class="bt-arrow-neutral">—</span></td>
+        <td><span class="risk-pill rp-mod">Moderate</span><br><small>Heart failure, low output states</small></td>
+      </tr>
+      <tr>
+        <td><span class="bt-pulse-name" style="color:#6b1f7c">数</span><br><small style="color:var(--muted)">Rapid</small></td>
+        <td><span class="bt-arrow-neutral">—</span></td>
+        <td><span class="bt-arrow-neutral">—</span></td>
+        <td><span class="bt-arrow-neutral">—/↑</span></td>
+        <td><span class="bt-arrow-up">↑↑</span><br><small>>90</small></td>
+        <td><span class="bt-arrow-dn">↓</span></td>
+        <td><span class="bt-arrow-neutral">—</span></td>
+        <td><span class="bt-arrow-neutral">—</span></td>
+        <td><span class="bt-arrow-neutral">—</span></td>
+        <td><span class="risk-pill rp-mod">Moderate</span><br><small>Autonomic dysfunction, AF risk</small></td>
+      </tr>
+      <tr>
+        <td><span class="bt-pulse-name" style="color:#555">平</span><br><small style="color:var(--muted)">Normal</small></td>
+        <td><small>6–8 m/s</small></td>
+        <td><small><−30%</small></td>
+        <td><small>30–50</small></td>
+        <td><small>60–80</small></td>
+        <td><small>~282 ms</small></td>
+        <td><small>mid</small></td>
+        <td><small>mid</small></td>
+        <td><small>mid</small></td>
+        <td><span class="risk-pill rp-base">Baseline</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p style="font-size:12px;color:var(--muted)">↑↑ = substantially elevated · ↑ = elevated · — = not defining criterion · ↓ = reduced · ↓↓ = substantially reduced</p>
+</div>
+
+<hr class="div">
+
+<!-- ══ SECTION 6 ══ -->
+<div class="section" id="pwv">
+  <div class="eyebrow">Section 06</div>
+  <h2>cfPWV — The Clinical Anchor for Wiry Pulse</h2>
+  <p>Carotid-femoral pulse wave velocity is the gold-standard biomedical measure of arterial stiffness and the strongest single quantifier of Xuan Mai (wiry pulse). The risk zones below are based on clinical guidelines and large cohort studies.</p>
+
+  <div class="gauge-wrap">
+    <div class="gauge-title">cfPWV cardiovascular risk zones</div>
+    <div class="gauge-bar">
+      <!-- markers at 30%, 48%, 66%, 84% of bar = 6, 9, 12, 15 m/s on scale 4–16 -->
+      <div class="gauge-marker" style="left:16%">
+        <div class="gm-line"></div>
+        <div class="gm-label">6 m/s<br>Normal young</div>
+      </div>
+      <div class="gauge-marker" style="left:41%">
+        <div class="gm-line"></div>
+        <div class="gm-label">8 m/s<br>Normal adult<br>(ESH guideline)</div>
+      </div>
+      <div class="gauge-marker" style="left:66%">
+        <div class="gm-line"></div>
+        <div class="gm-label">10 m/s<br>Elevated risk</div>
+      </div>
+      <div class="gauge-marker" style="left:83%">
+        <div class="gm-line"></div>
+        <div class="gm-label">12 m/s<br>High risk</div>
+      </div>
+    </div>
+    <div class="gauge-zones">
+      <div class="gz gz1">
+        <div class="gz-title">Optimal</div>
+        <div class="gz-val">&lt;7 m/s</div>
+        <div class="gz-desc">Young elastic vessels. Ping Mai territory.</div>
+      </div>
+      <div class="gz gz2">
+        <div class="gz-title">Normal–Elevated</div>
+        <div class="gz-val">7–9 m/s</div>
+        <div class="gz-desc">Age-expected stiffening. Watch trend.</div>
+      </div>
+      <div class="gz gz3">
+        <div class="gz-title">Elevated</div>
+        <div class="gz-val">9–12 m/s</div>
+        <div class="gz-desc">Wiry pulse territory. Increased CVD event risk.</div>
+      </div>
+      <div class="gz gz4">
+        <div class="gz-title">High Risk</div>
+        <div class="gz-val">&gt;12 m/s</div>
+        <div class="gz-desc">Strong Wiry pulse. Independent predictor of stroke, MI, LVH.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-lbl">Clinical evidence basis</div>
+    <p>A meta-analysis of 17,635 subjects showed that each 1 m/s increase in cfPWV is associated with a ~15% increase in cardiovascular event risk, independent of conventional risk factors. A cfPWV cut-off of 9.2 m/s had 88.9% sensitivity for predicting arterial disease in Chinese hypertensive populations.</p>
+  </div>
+
+  <div class="callout amber">
+    <div class="callout-lbl">Your PWDB dataset</div>
+    <p>PWDB contains 4374 records with cfPWV ranging 4.6–16.2 m/s (mean 8.35 m/s). This gives you a naturally spread distribution across all four risk zones, enabling meaningful TCM category assignment without artificial thresholding.</p>
+  </div>
+</div>
+
+<hr class="div">
+
+<!-- ══ SECTION 7 ══ -->
+<div class="section" id="mapping">
+  <div class="eyebrow">Section 07</div>
+  <h2>From PWDB Fields to TCM Category — The Decision Logic</h2>
+  <p>These are the thresholds you will use to assign each of the 4374 PWDB records a TCM pulse category, based on the available clinical fields.</p>
+
+  <div class="map-grid">
+    <div class="map-card">
+      <h4>Primary discriminators</h4>
+      <div class="map-item">
+        <div class="mi-left" style="color:#c0392b">弦 Wiry</div>
+        <div class="mi-right">cfPWV ≥ 9 m/s AND AI_pct > −20%</div>
+      </div>
+      <div class="map-item">
+        <div class="mi-left" style="color:#b05a00">洪 Surging</div>
+        <div class="mi-right">PP > 60 mmHg AND cfPWV < 9 m/s</div>
+      </div>
+      <div class="map-item">
+        <div class="mi-left" style="color:#0e6655">滑 Slippery</div>
+        <div class="mi-right">PP 45–65 mmHg AND AI_pct < −30% AND H5/H1 high</div>
+      </div>
+      <div class="map-item">
+        <div class="mi-left" style="color:#1a2e6b">细 Thready</div>
+        <div class="mi-right">PP < 30 mmHg AND cfPWV < 9 m/s</div>
+      </div>
+      <div class="map-item">
+        <div class="mi-left" style="color:#6b1f7c">数 Rapid</div>
+        <div class="mi-right">HR > 90 bpm (any other category)</div>
+      </div>
+      <div class="map-item">
+        <div class="mi-left" style="color:#555">平 Normal</div>
+        <div class="mi-right">All others (cfPWV 6–9, PP 30–50, HR 60–80)</div>
+      </div>
+    </div>
+    <div class="map-card">
+      <h4>Waveform feature confirmers (from your features)</h4>
+      <div class="map-item">
+        <div class="mi-left" style="color:#c0392b">弦</div>
+        <div class="mi-right">H3_over_H1 > population median AND H5_rebound/H1 < 25th percentile</div>
+      </div>
+      <div class="map-item">
+        <div class="mi-left" style="color:#b05a00">洪</div>
+        <div class="mi-right">norm_TTP below 25th pct AND H4_over_H1 < 25th pct</div>
+      </div>
+      <div class="map-item">
+        <div class="mi-left" style="color:#0e6655">滑</div>
+        <div class="mi-right">H5_rebound above 75th pct AND signal_skewness below median</div>
+      </div>
+      <div class="map-item">
+        <div class="mi-left" style="color:#1a2e6b">细</div>
+        <div class="mi-right">s_total_area below 25th pct AND w_upper_third narrow</div>
+      </div>
+      <div class="map-item">
+        <div class="mi-left" style="color:#555">平</div>
+        <div class="mi-right">All waveform features within inter-quartile range</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout indigo">
+    <div class="callout-lbl">Priority order for classification</div>
+    <p>Apply categories in this order: Wiry first (strongest CVD signal, most distinctive), then Surging (PP-dominant), then Thready (PP-low), then Slippery (smoothness + rebound), then Rapid (rate-only modifier), then Normal as the residual. A record can be Wiry+Rapid if both criteria are met — that compound type warrants separate analysis.</p>
+  </div>
+</div>
+
+<hr class="div">
+
+<!-- ══ SECTION 8 ══ -->
+<div class="section" id="caveats">
+  <div class="eyebrow">Section 08</div>
+  <h2>Critical Caveats for Your Research</h2>
+
+  <div class="callout">
+    <div class="callout-lbl">These are derived categories, not clinical diagnoses</div>
+    <p>No TCM practitioner labelled these PWDB records. The categories are algorithmic derivations from biomedical parameters using published correspondence tables. They are valid for computational research but should not be described as "TCM diagnosis" in any publication. The correct framing is: "TCM-inspired cardiovascular phenotypes derived from pulse waveform biomarkers."</p>
+  </div>
+
+  <div class="callout amber">
+    <div class="callout-lbl">PWDB is a synthetic dataset</div>
+    <p>PWDB signals are computational fluid dynamics outputs, not real patient recordings. The parameter distributions are systematically varied across age groups (25/35/.../75) rather than naturally distributed. This means the category frequencies will reflect the simulation design, not epidemiological reality.</p>
+  </div>
+
+  <div class="callout teal">
+    <div class="callout-lbl">The most robust finding you can claim</div>
+    <p>If your vascular age model predicts significantly higher VA in the Wiry category than in Normal (after controlling for chronological age), that is a meaningful, citable result. It validates that your PPG-based features capture the same arterial stiffness signal that both TCM practitioners and biomedical instruments detect. That bridges two paradigms — which is the point.</p>
+  </div>
+
+  <p>The inter-practitioner reliability of TCM pulse diagnosis remains a recognised challenge in the literature — different practitioners may classify the same pulse differently. Objective quantification addresses this, but the thresholds used for computational categories should be reported transparently and tested for sensitivity to threshold choices.</p>
+</div>
+
+<hr class="div">
+
+<!-- ══ SECTION 9 ══ -->
+<div class="section" id="refs">
+  <div class="eyebrow">Section 09</div>
+  <h2>Key References</h2>
+
+  <div class="cite-block">
+    <h4>TCM–Biomedical Correspondence</h4>
+    <div class="cite-entry"><strong>Tang, A.C.Y. (2012).</strong> Review of Traditional Chinese Medicine Pulse Diagnosis Quantification. <em>Complementary Therapies for the Contemporary Healthcare</em>, InTech. DOI: 10.5772/50442 — The most comprehensive review mapping h-series features to all 8 TCM pulse dimensions. Primary source for wiry/slippery feature correspondences.</div>
+    <div class="cite-entry"><strong>Shu, J.J. & Sun, Y. (2007).</strong> Developing Classification Indices for Chinese Pulse Diagnosis. <em>Complementary Therapies in Medicine</em>, 15(3), 190–198. DOI: 10.1016/j.ctim.2006.06.004 — Quantitative classification using gamma density decomposition of 13 pulse waveforms.</div>
+    <div class="cite-entry"><strong>Wang, Y. et al. (2019).</strong> The Association of Radial Artery Pulse Wave Variables with PWV and Echocardiographic Parameters in Hypertension. <em>Evidence-Based Complementary and Alternative Medicine</em>, 2019, 9830613. DOI: 10.1155/2019/9830613 — Direct clinical correlation of h-series with cfPWV in 200 Chinese subjects. Shows decrease in t1 and increase in H3/H1 are statistically associated with arterial stiffness.</div>
+  </div>
+
+  <div class="cite-block">
+    <h4>TCM Pulse & Coronary Heart Disease</h4>
+    <div class="cite-entry"><strong>Nature Scientific Reports (2025).</strong> Integrating traditional Chinese pulse diagnosis with machine learning: novel approaches for pregnancy and coronary heart disease identification. DOI: 10.1038/s41598-025-19780-3 — Slippery pulse in CHD; 71.8% of CHD patients hypertensive, significantly higher SBP than controls.</div>
+    <div class="cite-entry"><strong>Bi, Z.J. et al. (2022).</strong> Assessment Parameters for Arrayed Pulse Wave Analysis and Application in Hypertensive Disorders. <em>Evidence-Based Complementary and Alternative Medicine</em>, 6652028. DOI: 10.1155/2022/6652028 — Multi-channel pulse analysis in hypertension with TCM context.</div>
+  </div>
+
+  <div class="cite-block">
+    <h4>cfPWV & Cardiovascular Risk</h4>
+    <div class="cite-entry"><strong>Ben-Shlomo, Y. et al. (2014).</strong> Aortic pulse wave velocity improves cardiovascular event prediction: individual participant meta-analysis from 17,635 subjects. <em>JACC</em>, 63(7), 636–646. — cfPWV as independent CVD predictor; every 1 m/s increase ~15% higher event risk.</div>
+    <div class="cite-entry"><strong>Chang, G. et al. (2023).</strong> Arterial Stiffness as a Predictor of ASCVD in Hypertensive Patients. <em>IJERPH</em>, 20(4), 2832. DOI: 10.3390/ijerph20042832 — cfPWV cut-off 9.2 m/s, 88.9% sensitivity for arterial disease in Chinese hypertensive population.</div>
+    <div class="cite-entry"><strong>Kim (2023).</strong> Arterial stiffness and hypertension. <em>Clinical Hypertension</em>, 29:31. — Pathophysiological correlation between arterial stiffness, hypertension, and CVD outcomes. Basis for the vicious cycle diagram.</div>
+    <div class="cite-entry"><strong>Tang, Q. et al. (2022).</strong> Vascular age acquired from the pulse signal. <em>Computers in Biology and Medicine</em>, 151, 106355. DOI: 10.1016/j.compbiomed.2022.106355 — Your dataset's prior paper; directly connects wiry pulse (Xuan Mai) to vascular aging.</div>
+  </div>
+</div>
+
+</div><!-- /page -->
+
+<div class="footer">
+  <strong>TCM Pulse & Cardiovascular Risk — A Visual Primer</strong>
+  For research use. Derived TCM categories are computational phenotypes, not clinical diagnoses. All thresholds should be reported and tested for sensitivity in any publication.
+</div>
+
+</body>
+</html>

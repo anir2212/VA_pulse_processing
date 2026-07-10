@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vascular Age — A Visual Primer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f1923;
+    --paper: #f5f0e8;
+    --paper2: #ede8dc;
+    --red: #c0392b;
+    --red-light: #e8d5d3;
+    --teal: #1a6b6b;
+    --teal-light: #d0e8e8;
+    --gold: #b8860b;
+    --gold-light: #f5eed8;
+    --blue: #1a3a6b;
+    --blue-light: #d0daea;
+    --muted: #6b6357;
+    --border: #c8c0b0;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    min-height: 100vh;
+    background: var(--ink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 30% 40%, #1a3a6b55, transparent),
+                radial-gradient(ellipse 60% 80% at 80% 70%, #c0392b33, transparent);
+  }
+  .cover-pulse {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 200px;
+    opacity: 0.18;
+  }
+  .cover-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    position: relative;
+  }
+  .cover h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 8vw, 96px);
+    font-weight: 900;
+    color: #fff;
+    text-align: center;
+    line-height: 1.0;
+    position: relative;
+    letter-spacing: -1px;
+  }
+  .cover h1 span { color: var(--red); font-style: italic; }
+  .cover-sub {
+    font-size: 18px;
+    color: #a0a8b8;
+    margin-top: 20px;
+    text-align: center;
+    max-width: 560px;
+    position: relative;
+    font-weight: 300;
+  }
+  .cover-tags {
+    display: flex;
+    gap: 12px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+    position: relative;
+  }
+  .cover-tag {
+    border: 1px solid #ffffff33;
+    color: #ccc;
+    padding: 6px 16px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    font-family: 'DM Mono', monospace;
+    border-radius: 2px;
+  }
+
+  /* ── LAYOUT ── */
+  .page { max-width: 960px; margin: 0 auto; padding: 80px 40px; }
+  .section { margin-bottom: 100px; }
+
+  /* ── SECTION HEADERS ── */
+  .sec-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .sec-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 28px;
+    color: var(--ink);
+  }
+  h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    color: var(--ink);
+  }
+  p { margin-bottom: 16px; color: #2a2a2a; max-width: 680px; }
+  p.wide { max-width: 100%; }
+
+  /* ── CALLOUT BOXES ── */
+  .callout {
+    border-left: 4px solid var(--red);
+    background: var(--red-light);
+    padding: 20px 24px;
+    margin: 28px 0;
+    border-radius: 0 8px 8px 0;
+  }
+  .callout.teal { border-color: var(--teal); background: var(--teal-light); }
+  .callout.gold  { border-color: var(--gold); background: var(--gold-light); }
+  .callout.blue  { border-color: var(--blue); background: var(--blue-light); }
+  .callout-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    color: var(--red);
+    font-weight: 500;
+  }
+  .callout.teal .callout-title { color: var(--teal); }
+  .callout.gold .callout-title  { color: var(--gold); }
+  .callout.blue .callout-title  { color: var(--blue); }
+  .callout p { margin: 0; max-width: 100%; }
+
+  /* ── CONCEPT DIAGRAM ── */
+  .concept-diagram {
+    background: var(--ink);
+    border-radius: 12px;
+    padding: 48px 40px;
+    margin: 40px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .concept-diagram::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 240px; height: 240px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #c0392b22, transparent 70%);
+  }
+  .concept-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 24px;
+  }
+  .concept-box {
+    background: #1a2535;
+    border: 1px solid #2a3a50;
+    border-radius: 8px;
+    padding: 24px;
+    text-align: center;
+  }
+  .concept-box .big-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 56px;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .concept-box .big-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+  .concept-arrow {
+    text-align: center;
+    font-size: 32px;
+    color: #4a6080;
+  }
+  .concept-box.good .big-num { color: #4ade80; }
+  .concept-box.bad  .big-num { color: var(--red); }
+  .concept-box .big-num.neutral { color: #60a5fa; }
+  .concept-box .big-label { color: #8090a8; }
+  .concept-caption {
+    margin-top: 28px;
+    text-align: center;
+    font-size: 13px;
+    color: #6b7a90;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ── DELTA AGE VISUAL ── */
+  .delta-bar-wrap { margin: 40px 0; }
+  .delta-bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .delta-bar {
+    height: 48px;
+    border-radius: 6px;
+    background: linear-gradient(to right, #1a6b6b, #4ade80 20%, #f0f0f0 45%, #f0f0f0 55%, #f59e0b 80%, #c0392b);
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .delta-marker {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: translateX(-50%);
+  }
+  .delta-marker .dm-line { width: 2px; height: 60px; background: var(--ink); margin: 0 auto; }
+  .delta-marker .dm-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    white-space: nowrap;
+    margin-top: 6px;
+    background: var(--paper);
+    padding: 2px 6px;
+    border-radius: 3px;
+  }
+  .delta-zones {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .delta-zone {
+    padding: 16px;
+    border-radius: 8px;
+    text-align: center;
+  }
+  .delta-zone .dz-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .delta-zone .dz-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .delta-zone .dz-desc { font-size: 12px; color: var(--muted); }
+  .dz-supra { background: #d0e8e8; }
+  .dz-supra .dz-title { color: var(--teal); }
+  .dz-supra .dz-val   { color: var(--teal); }
+  .dz-normal { background: var(--paper2); }
+  .dz-normal .dz-title { color: var(--muted); }
+  .dz-normal .dz-val   { color: var(--ink); }
+  .dz-eva { background: #ffe8e5; }
+  .dz-eva .dz-title { color: var(--red); }
+  .dz-eva .dz-val   { color: var(--red); }
+
+  /* ── METHOD CARDS ── */
+  .method-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin: 32px 0; }
+  .method-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+    background: white;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .method-card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(0,0,0,0.08); }
+  .method-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+  }
+  .mc-t1::before { background: linear-gradient(90deg, #1a6b6b, #4ade80); }
+  .mc-t2::before { background: linear-gradient(90deg, #1a3a6b, #60a5fa); }
+  .mc-t3::before { background: linear-gradient(90deg, #b8860b, #f59e0b); }
+  .mc-t4::before { background: linear-gradient(90deg, #c0392b, #f87171); }
+  .method-tier {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .mc-t1 .method-tier { color: var(--teal); }
+  .mc-t2 .method-tier { color: var(--blue); }
+  .mc-t3 .method-tier { color: var(--gold); }
+  .mc-t4 .method-tier { color: var(--red); }
+  .method-card h3 { font-size: 18px; margin-bottom: 10px; }
+  .method-card p  { font-size: 13px; margin: 0 0 14px; color: var(--muted); max-width: 100%; }
+  .mc-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .mc-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 3px;
+    background: var(--paper2);
+    color: var(--muted);
+  }
+  .mc-tag.good  { background: #d0e8e8; color: var(--teal); }
+  .mc-tag.warn  { background: #ffe8c0; color: #a05000; }
+  .mc-tag.bad   { background: #ffe0de; color: var(--red); }
+
+  /* ── PULSE WAVE ANATOMY ── */
+  .pulse-wrap {
+    background: var(--ink);
+    border-radius: 12px;
+    padding: 40px;
+    margin: 32px 0;
+  }
+  .pulse-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #6b8090;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+  }
+
+  /* ── FEATURES TABLE ── */
+  .feat-table { width: 100%; border-collapse: collapse; margin: 28px 0; font-size: 13px; }
+  .feat-table th {
+    text-align: left;
+    padding: 10px 14px;
+    background: var(--ink);
+    color: white;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+  .feat-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .feat-table tr:nth-child(even) td { background: var(--paper2); }
+  .feat-cat {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+  .fc-orig { background: var(--blue-light); color: var(--blue); }
+  .fc-new  { background: var(--teal-light); color: var(--teal); }
+  .fc-meta { background: var(--gold-light); color: var(--gold); }
+  .r-val { font-family: 'DM Mono', monospace; font-weight: 500; }
+  .r-pos { color: var(--teal); }
+  .r-neg { color: var(--red); }
+
+  /* ── MODEL COMPARISON ── */
+  .model-compare { margin: 32px 0; }
+  .mc-row {
+    display: grid;
+    grid-template-columns: 200px 1fr 80px 80px 80px;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .mc-row.header {
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 8px;
+  }
+  .mc-row.header span {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .mc-name { font-weight: 500; }
+  .mc-bar-wrap { height: 24px; background: var(--paper2); border-radius: 4px; overflow: hidden; }
+  .mc-bar { height: 100%; border-radius: 4px; display: flex; align-items: center; padding-left: 8px; font-size: 11px; color: white; font-family: 'DM Mono', monospace; white-space: nowrap; }
+  .mc-metric { font-family: 'DM Mono', monospace; font-size: 13px; text-align: right; }
+  .mc-metric.best { color: var(--teal); font-weight: 500; }
+  .mc-metric.mid  { color: var(--gold); }
+  .mc-metric.bad  { color: var(--red); }
+  .mc-badge {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .mb-kdm  { background: #ffe8c0; color: #a05000; }
+  .mb-best { background: #d0e8e8; color: var(--teal); }
+  .mb-warn { background: #ffe0de; color: var(--red); }
+
+  /* ── KDM FORMULA ── */
+  .formula-box {
+    background: var(--ink);
+    border-radius: 10px;
+    padding: 36px 40px;
+    margin: 28px 0;
+    font-family: 'DM Mono', monospace;
+    color: white;
+    font-size: 14px;
+    position: relative;
+    overflow: hidden;
+  }
+  .formula-box::after {
+    content: 'KDM';
+    position: absolute;
+    right: 24px; bottom: 16px;
+    font-size: 80px;
+    color: white;
+    opacity: 0.04;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+  }
+  .formula-main {
+    font-size: 20px;
+    text-align: center;
+    color: #60a5fa;
+    margin: 16px 0 24px;
+    line-height: 2.2;
+  }
+  .formula-vars { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 32px; }
+  .fv { display: flex; gap: 10px; font-size: 12px; }
+  .fv-sym { color: #f59e0b; min-width: 30px; }
+  .fv-desc { color: #8090a8; }
+  .formula-warn {
+    margin-top: 24px;
+    padding: 14px 18px;
+    background: #c0392b22;
+    border: 1px solid #c0392b55;
+    border-radius: 6px;
+    font-size: 12px;
+    color: #f87171;
+  }
+  .formula-warn strong { color: #fca5a5; }
+
+  /* ── DATASET SNAPSHOT ── */
+  .dataset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin: 28px 0; }
+  .ds-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+  }
+  .ds-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .ds-unit { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted); letter-spacing: 2px; margin-top: 4px; }
+  .ds-label { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+  /* ── PIPELINE ── */
+  .pipeline {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    margin: 32px 0;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+  .pl-step {
+    flex: 1;
+    min-width: 130px;
+    background: white;
+    border: 1px solid var(--border);
+    border-right: none;
+    padding: 20px 16px;
+    position: relative;
+  }
+  .pl-step:first-child { border-radius: 8px 0 0 8px; }
+  .pl-step:last-child  { border-radius: 0 8px 8px 0; border-right: 1px solid var(--border); }
+  .pl-step::after {
+    content: '→';
+    position: absolute;
+    right: -14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: var(--muted);
+    z-index: 2;
+    background: var(--paper);
+    padding: 2px;
+  }
+  .pl-step:last-child::after { display: none; }
+  .pl-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--red);
+    margin-bottom: 6px;
+  }
+  .pl-name { font-size: 13px; font-weight: 500; margin-bottom: 6px; }
+  .pl-detail { font-size: 11px; color: var(--muted); }
+
+  /* ── RESULTS INSIGHT ── */
+  .insight-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 28px 0; }
+  .insight-card {
+    padding: 24px;
+    border-radius: 8px;
+    border-left: 4px solid;
+  }
+  .insight-card .ic-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .insight-card .ic-label { font-size: 12px; color: var(--muted); margin-bottom: 8px; font-family: 'DM Mono', monospace; letter-spacing: 1px; }
+  .insight-card .ic-desc { font-size: 13px; }
+  .ic-red   { background: #fff0ee; border-color: var(--red);  }
+  .ic-red   .ic-num { color: var(--red); }
+  .ic-teal  { background: #eef8f8; border-color: var(--teal); }
+  .ic-teal  .ic-num { color: var(--teal); }
+  .ic-gold  { background: #fffaee; border-color: var(--gold); }
+  .ic-gold  .ic-num { color: var(--gold); }
+  .ic-blue  { background: #eef2ff; border-color: var(--blue); }
+  .ic-blue  .ic-num { color: var(--blue); }
+
+  /* ── HONEST SUMMARY ── */
+  .honest-table { width: 100%; border-collapse: collapse; margin: 28px 0; }
+  .honest-table th {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 10px 14px;
+    background: var(--ink);
+    color: #8090a8;
+    font-weight: 400;
+    text-align: left;
+  }
+  .honest-table td { padding: 11px 14px; border-bottom: 1px solid var(--border); font-size: 13px; vertical-align: top; }
+  .honest-table tr:last-child td { border-bottom: none; }
+  .ht-winner { background: #eef8f8; font-weight: 500; }
+  .rank-num { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 900; color: var(--muted); }
+  .rank-num.r1 { color: var(--teal); }
+  .rank-num.r2 { color: var(--blue); }
+  .rank-num.r3 { color: var(--gold); }
+
+  /* ── DIVIDER ── */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 60px 0;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--ink);
+    color: #4a5a6a;
+    padding: 48px 40px;
+    text-align: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+  .footer strong { color: #8090a8; display: block; margin-bottom: 10px; font-size: 13px; }
+
+  /* ── TOC ── */
+  .toc {
+    background: var(--paper2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 32px 36px;
+    margin: 48px 0;
+  }
+  .toc-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+  .toc-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 32px; }
+  .toc-list li a {
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 0;
+    border-bottom: 1px dashed var(--border);
+    transition: color 0.2s;
+  }
+  .toc-list li a:hover { color: var(--red); }
+  .toc-num { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--red); min-width: 24px; }
+
+  @media (max-width: 640px) {
+    .page { padding: 48px 20px; }
+    .toc-list { grid-template-columns: 1fr; }
+    .concept-row { grid-template-columns: 1fr; }
+    .concept-arrow { transform: rotate(90deg); }
+    .mc-row { grid-template-columns: 1fr; }
+    .delta-zones { grid-template-columns: 1fr; }
+    .formula-vars { grid-template-columns: 1fr; }
+    .pipeline { flex-direction: column; }
+    .pl-step { border-right: 1px solid var(--border); border-bottom: none; border-radius: 0; }
+    .pl-step:first-child { border-radius: 8px 8px 0 0; }
+    .pl-step:last-child  { border-radius: 0 0 8px 8px; border-bottom: 1px solid var(--border); }
+    .pl-step::after { content: '↓'; right: auto; left: 50%; top: auto; bottom: -14px; transform: translateX(-50%); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ COVER ══ -->
+<div class="cover">
+  <div class="cover-label">A Visual Primer</div>
+  <h1>Vascular<br><span>Age</span></h1>
+  <p class="cover-sub">What it is, how to measure it, why it matters, and how to predict it from pulse signals</p>
+  <div class="cover-tags">
+    <span class="cover-tag">PPG Signals</span>
+    <span class="cover-tag">Arterial Stiffness</span>
+    <span class="cover-tag">Machine Learning</span>
+    <span class="cover-tag">KDM</span>
+    <span class="cover-tag">PWV</span>
+    <span class="cover-tag">Cardiovascular Risk</span>
+  </div>
+  <svg class="cover-pulse" viewBox="0 0 960 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <polyline fill="none" stroke="#c0392b" stroke-width="2.5"
+      points="0,120 60,120 80,120 90,60 100,140 115,30 130,150 145,100 160,120
+              220,120 240,120 250,60 260,140 275,30 290,150 305,100 320,120
+              380,120 400,120 410,60 420,140 435,30 450,150 465,100 480,120
+              540,120 560,120 570,60 580,140 595,30 610,150 625,100 640,120
+              700,120 720,120 730,60 740,140 755,30 770,150 785,100 800,120
+              860,120 880,120 890,60 900,140 915,30 930,150 945,100 960,120"/>
+  </svg>
+</div>
+
+<!-- ══ MAIN CONTENT ══ -->
+<div class="page">
+
+  <!-- TABLE OF CONTENTS -->
+  <div class="toc">
+    <div class="toc-title">Contents</div>
+    <ul class="toc-list">
+      <li><a href="#concept"><span class="toc-num">01</span> What is Vascular Age?</a></li>
+      <li><a href="#methods"><span class="toc-num">02</span> Measurement Methods</a></li>
+      <li><a href="#delta"><span class="toc-num">03</span> EVA, SUPERNOVA & Δ-age</a></li>
+      <li><a href="#pipeline"><span class="toc-num">04</span> PPG-Based Prediction Pipeline</a></li>
+      <li><a href="#features"><span class="toc-num">05</span> Features Extracted from Pulse</a></li>
+      <li><a href="#models"><span class="toc-num">06</span> Prediction Models</a></li>
+      <li><a href="#kdm"><span class="toc-num">07</span> KDM — The Critical Analysis</a></li>
+      <li><a href="#results"><span class="toc-num">08</span> Our Results & What They Mean</a></li>
+      <li><a href="#limits"><span class="toc-num">09</span> Limitations & Future Work</a></li>
+    </ul>
+  </div>
+
+  <!-- ══ SECTION 1 ══ -->
+  <div class="section" id="concept">
+    <div class="sec-label">Section 01</div>
+    <h2>What is Vascular Age?</h2>
+    <p class="wide">"A man is as old as his arteries." — Thomas Sydenham, 17th century. The idea predates modern medicine, but vascular age (VA) as a formal metric is a 21st-century clinical tool.</p>
+    <p>Chronological age counts time. Vascular age measures the <strong>biological condition of your arterial system</strong>. Two people aged 50 can have radically different vascular ages — one may have arteries that behave like a 38-year-old's, another like a 67-year-old's.</p>
+
+    <div class="concept-diagram">
+      <div class="concept-row">
+        <div class="concept-box good">
+          <div class="big-num">38</div>
+          <div class="big-label">Vascular Age</div>
+          <div style="color:#6b8090;font-size:12px;margin-top:8px;">elastic, compliant arteries<br>good wave reflection</div>
+        </div>
+        <div class="concept-arrow">vs</div>
+        <div class="concept-box bad">
+          <div class="big-num">67</div>
+          <div class="big-label">Vascular Age</div>
+          <div style="color:#6b8090;font-size:12px;margin-top:8px;">stiff, calcified arteries<br>high augmentation index</div>
+        </div>
+      </div>
+      <div class="concept-caption">Both individuals are chronologically 50 years old</div>
+    </div>
+
+    <div class="callout teal">
+      <div class="callout-title">Why it matters</div>
+      <p>Traditional risk scores (Framingham, SCORE) use chronological age as a blunt proxy. VA captures cumulative vascular damage from hypertension, diabetes, smoking, and genetics — independently of time. It reclassifies ~13% of intermediate-risk patients into higher or lower risk categories.</p>
+    </div>
+
+    <h3>How VA is defined operationally</h3>
+    <p>It is a two-step lookup process. First, build a reference model from healthy subjects with no CVD — mapping a vascular biomarker (e.g., pulse wave velocity) to age. Then measure the same biomarker in your subject. Their VA = the age in the reference population that corresponds to their measurement.</p>
+
+    <div class="callout gold">
+      <div class="callout-title">Concrete example</div>
+      <p>A 50-year-old man has a coronary artery calcium score (CACS) of 100. In the healthy reference cohort, CACS = 100 is the average for a 62-year-old. His VA = 62. His arteries are biologically 12 years older than his passport.</p>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ══ SECTION 2 ══ -->
+  <div class="section" id="methods">
+    <div class="sec-label">Section 02</div>
+    <h2>Measurement Methods</h2>
+    <p>There is no single gold standard for VA. Methods fall into three tiers based on validation strength and clinical accessibility.</p>
+
+    <div class="method-grid">
+      <div class="method-card mc-t1">
+        <div class="method-tier">Tier 1 — Gold Standard</div>
+        <h3>Carotid-Femoral PWV (cfPWV)</h3>
+        <p>Measures pulse wave velocity between carotid and femoral arteries. PWV = Distance ÷ Transit time. Higher PWV = stiffer arteries. Endorsed by ESC/ESH guidelines. Independent predictor of CVD events in 17,000+ subjects.</p>
+        <div class="mc-tags">
+          <span class="mc-tag good">Best Evidence</span>
+          <span class="mc-tag warn">Specialist Equipment</span>
+          <span class="mc-tag warn">Operator Skill</span>
+        </div>
+      </div>
+
+      <div class="method-card mc-t1">
+        <div class="method-tier">Tier 1 — Well Validated</div>
+        <h3>Coronary Artery Calcium Score (CACS)</h3>
+        <p>Non-contrast CT quantifies calcified plaque in coronary arteries. CACS = 0 means very low short-term risk. Converts directly to "coronary artery age." Reclassifies >50% of high-risk patients.</p>
+        <div class="mc-tags">
+          <span class="mc-tag good">Guideline-Rec.</span>
+          <span class="mc-tag bad">Radiation</span>
+          <span class="mc-tag bad">High Cost</span>
+        </div>
+      </div>
+
+      <div class="method-card mc-t2">
+        <div class="method-tier">Tier 2 — Clinically Pragmatic</div>
+        <h3>Brachial-Ankle PWV (baPWV)</h3>
+        <p>Fully automated, measures upper arm to ankle. Widely used in Asia. Highly reproducible, suited for large-scale screening. Includes peripheral arteries so slightly less pure than cfPWV.</p>
+        <div class="mc-tags">
+          <span class="mc-tag good">Easy to Use</span>
+          <span class="mc-tag good">Automated</span>
+          <span class="mc-tag warn">Mixed Central/Peripheral</span>
+        </div>
+      </div>
+
+      <div class="method-card mc-t2">
+        <div class="method-tier">Tier 2 — Clinically Pragmatic</div>
+        <h3>FRS / SCORE-based VA</h3>
+        <p>Converts traditional risk score results into a VA equivalent. No extra tests needed — uses age, BP, lipids, smoking from routine clinical data. Different models can give very different VA estimates for the same patient.</p>
+        <div class="mc-tags">
+          <span class="mc-tag good">Free / Instant</span>
+          <span class="mc-tag warn">Model-Dependent</span>
+          <span class="mc-tag warn">No Direct Vascular Measurement</span>
+        </div>
+      </div>
+
+      <div class="method-card mc-t2">
+        <div class="method-tier">Tier 2 — Validated</div>
+        <h3>Carotid IMT (CIMT)</h3>
+        <p>Ultrasound measures intimal-medial thickness of the carotid artery. Compared to age/sex reference ranges (e.g., ARIC study) to get VA. Strong in RA patients but incremental predictive value is debated.</p>
+        <div class="mc-tags">
+          <span class="mc-tag good">Non-invasive</span>
+          <span class="mc-tag warn">Operator-Dependent</span>
+          <span class="mc-tag warn">Debated Incremental Value</span>
+        </div>
+      </div>
+
+      <div class="method-card mc-t3">
+        <div class="method-tier">Tier 3 — Emerging</div>
+        <h3>AI + PPG / Retinal Images</h3>
+        <p>Deep learning models trained on large cohorts (UK Biobank) predict VA from photoplethysmography waveforms or retinal fundus images. Promising for wearable, continuous, low-cost monitoring. Still requires external clinical validation.</p>
+        <div class="mc-tags">
+          <span class="mc-tag good">Low Cost</span>
+          <span class="mc-tag good">Wearable Potential</span>
+          <span class="mc-tag bad">Needs Validation</span>
+          <span class="mc-tag bad">Black Box</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-title">Key problem in the field</div>
+      <p>PWV-based VA (functional stiffness) and CACS-based VA (structural atherosclerosis) can give completely different results for the same individual. This is not a flaw — they measure different aspects of a multi-dimensional aging process. Always specify which method you used.</p>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ══ SECTION 3 ══ -->
+  <div class="section" id="delta">
+    <div class="sec-label">Section 03</div>
+    <h2>EVA, SUPERNOVA & Δ-age</h2>
+    <p>Bruno et al. introduced the Δ-age framework to classify where an individual falls on the vascular aging spectrum.</p>
+
+    <div style="background:white;border:1px solid var(--border);border-radius:10px;padding:32px;margin:28px 0;">
+      <div style="text-align:center;font-family:'DM Mono',monospace;font-size:13px;margin-bottom:24px;">
+        <span style="color:var(--muted);">Δ-age  =  </span>
+        <span style="color:var(--blue);font-weight:500;">Vascular Age</span>
+        <span style="color:var(--muted);"> − </span>
+        <span style="color:var(--ink);font-weight:500;">Chronological Age</span>
+      </div>
+      <div class="delta-zones">
+        <div class="delta-zone dz-supra">
+          <div class="dz-title">SUPERNOVA</div>
+          <div class="dz-val">Δ &lt; −5</div>
+          <div class="dz-desc">Arteries younger than passport.<br>40% lower CVD event risk vs normal.</div>
+        </div>
+        <div class="delta-zone dz-normal">
+          <div class="dz-title">Normal Aging</div>
+          <div class="dz-val">−5 ≤ Δ ≤ +5</div>
+          <div class="dz-desc">Vascular age tracks chronological age within expected bounds.</div>
+        </div>
+        <div class="delta-zone dz-eva">
+          <div class="dz-title">EVA</div>
+          <div class="dz-val">Δ &gt; +5</div>
+          <div class="dz-desc">Early Vascular Aging.<br>2.7× higher CVD event risk vs normal.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout blue">
+      <div class="callout-title">Clinical utility</div>
+      <p>Telling a patient "your VA is 12 years older than your chronological age" is far more impactful than "your 10-year CVD risk is 18%." The emotional resonance drives lifestyle change and medication adherence. This is one of VA's biggest practical advantages over conventional risk scores.</p>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ══ SECTION 4 ══ -->
+  <div class="section" id="pipeline">
+    <div class="sec-label">Section 04</div>
+    <h2>PPG-Based Prediction Pipeline</h2>
+    <p>Our work — and the dataset it's based on (Tang et al., 2025, Scientific Data) — uses photoplethysmography (PPG) pulse signals to predict VA non-invasively. Here is the full processing pipeline.</p>
+
+    <div class="pipeline">
+      <div class="pl-step">
+        <div class="pl-num">01</div>
+        <div class="pl-name">Raw Signal Capture</div>
+        <div class="pl-detail">Pressure sensor, 1000 Hz sampling, 30-second recordings, subjects at rest</div>
+      </div>
+      <div class="pl-step">
+        <div class="pl-num">02</div>
+        <div class="pl-name">SG Filtering</div>
+        <div class="pl-detail">Savitzky-Golay smoothing — preserves waveform peaks and troughs while removing noise</div>
+      </div>
+      <div class="pl-step">
+        <div class="pl-num">03</div>
+        <div class="pl-name">4th-Order Derivatives</div>
+        <div class="pl-detail">Iterative differentiation (5 SG rounds × 4 derivatives) to pinpoint local extrema</div>
+      </div>
+      <div class="pl-step">
+        <div class="pl-num">04</div>
+        <div class="pl-name">Beat Segmentation</div>
+        <div class="pl-detail">Signal split into individual pulse cycles using detected onset positions</div>
+      </div>
+      <div class="pl-step">
+        <div class="pl-num">05</div>
+        <div class="pl-name">Baseline & Normalisation</div>
+        <div class="pl-detail">Baseline drift removal; each beat normalised to 0–1 range</div>
+      </div>
+      <div class="pl-step">
+        <div class="pl-num">06</div>
+        <div class="pl-name">Feature Extraction</div>
+        <div class="pl-detail">29 features per beat: 15 original time-domain + 12 new derived + SBP, DBP</div>
+      </div>
+      <div class="pl-step">
+        <div class="pl-num">07</div>
+        <div class="pl-name">PCA (for KDM)</div>
+        <div class="pl-detail">Dimensionality reduction preserving 95%+ variance (29 → 11 components)</div>
+      </div>
+      <div class="pl-step">
+        <div class="pl-num">08</div>
+        <div class="pl-name">Model Training & CV</div>
+        <div class="pl-detail">Subject-level GroupKFold CV. No same person in train and test simultaneously</div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-title">Critical design choice — subject-level splits</div>
+      <p>Each subject contributes multiple beats. A naive random split would put some beats of the same person in train and some in test — inflating performance artificially. We use GroupKFold on subject IDs so the model is always tested on subjects it has never seen at all.</p>
+    </div>
+
+    <!-- Dataset snapshot -->
+    <h3 style="margin-top:40px;">Dataset at a glance</h3>
+    <div class="dataset-grid">
+      <div class="ds-card">
+        <div class="ds-num">226</div>
+        <div class="ds-unit">SUBJECTS</div>
+        <div class="ds-label">112 male, 114 female</div>
+      </div>
+      <div class="ds-card">
+        <div class="ds-num">2,819</div>
+        <div class="ds-unit">TOTAL BEATS</div>
+        <div class="ds-label">1,364 pre-processed + 1,455 raw-extracted</div>
+      </div>
+      <div class="ds-card">
+        <div class="ds-num">20–69</div>
+        <div class="ds-unit">AGE RANGE</div>
+        <div class="ds-label">Mean: 40.1 years</div>
+      </div>
+      <div class="ds-card">
+        <div class="ds-num">120.2</div>
+        <div class="ds-unit">MEAN SBP (mmHg)</div>
+        <div class="ds-label">Range: 92–164</div>
+      </div>
+      <div class="ds-card">
+        <div class="ds-num">78.1</div>
+        <div class="ds-unit">MEAN DBP (mmHg)</div>
+        <div class="ds-label">Range: 50–104</div>
+      </div>
+      <div class="ds-card">
+        <div class="ds-num">23.2</div>
+        <div class="ds-unit">MEAN BMI</div>
+        <div class="ds-label">Range: 15–34 kg/m²</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ══ SECTION 5 ══ -->
+  <div class="section" id="features">
+    <div class="sec-label">Section 05</div>
+    <h2>Features Extracted from Pulse Signals</h2>
+    <p>Our improved model uses <strong>29 features per beat</strong>, built in two distinct layers. The first 15 come directly from the original paper (Tang et al., 2025, Table 2). We then added 12 new clinically-motivated features on top. SBP and DBP complete the set as metadata inputs. The target (age) is never a feature.</p>
+
+    <!-- Pulse anatomy SVG -->
+    <div class="pulse-wrap">
+      <div class="pulse-title">Anatomy of a single PPG pulse beat — feature point locations (P1–P5) and amplitude/time labels from the paper</div>
+      <svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-height:280px;">
+        <!-- Waveform -->
+        <path d="M 30,205 L 80,205 Q 100,205 110,185 L 130,105 Q 140,65 160,45 Q 175,30 185,45 L 200,95 Q 210,115 215,125 L 225,145 Q 235,160 250,160 Q 265,160 275,153 L 295,140 Q 310,125 330,135 L 360,150 Q 380,155 420,170 L 500,190 Q 560,200 620,205 L 670,205"
+              fill="none" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round"/>
+
+        <!-- h1 amplitude bracket -->
+        <line x1="58" y1="45" x2="58" y2="205" stroke="#4ade80" stroke-width="1.2"/>
+        <line x1="54" y1="45"  x2="62" y2="45"  stroke="#4ade80" stroke-width="1.2"/>
+        <line x1="54" y1="205" x2="62" y2="205" stroke="#4ade80" stroke-width="1.2"/>
+        <text x="42" y="130" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" fill="#4ade80" transform="rotate(-90,42,130)">h1 sys amp</text>
+
+        <!-- h3 notch amp bracket -->
+        <line x1="232" y1="160" x2="232" y2="205" stroke="#f87171" stroke-width="1.2"/>
+        <line x1="228" y1="160" x2="236" y2="160" stroke="#f87171" stroke-width="1.2"/>
+        <line x1="228" y1="205" x2="236" y2="205" stroke="#f87171" stroke-width="1.2"/>
+        <text x="219" y="185" text-anchor="middle" font-family="DM Mono,monospace" font-size="8" fill="#f87171" transform="rotate(-90,219,185)">h3</text>
+
+        <!-- h4 dic amp bracket -->
+        <line x1="316" y1="140" x2="316" y2="205" stroke="#c084fc" stroke-width="1.2"/>
+        <line x1="312" y1="140" x2="320" y2="140" stroke="#c084fc" stroke-width="1.2"/>
+        <line x1="312" y1="205" x2="320" y2="205" stroke="#c084fc" stroke-width="1.2"/>
+        <text x="302" y="178" text-anchor="middle" font-family="DM Mono,monospace" font-size="8" fill="#c084fc" transform="rotate(-90,302,178)">h4</text>
+
+        <!-- h2 isthmus bracket -->
+        <line x1="208" y1="125" x2="208" y2="205" stroke="#fbbf24" stroke-width="1" stroke-dasharray="2,2"/>
+        <text x="197" y="168" text-anchor="middle" font-family="DM Mono,monospace" font-size="8" fill="#fbbf24" transform="rotate(-90,197,168)">h2</text>
+
+        <!-- t1: onset to sys peak -->
+        <line x1="110" y1="222" x2="160" y2="222" stroke="#4ade80" stroke-width="1.2"/>
+        <line x1="110" y1="218" x2="110" y2="226" stroke="#4ade80" stroke-width="1.2"/>
+        <line x1="160" y1="218" x2="160" y2="226" stroke="#4ade80" stroke-width="1.2"/>
+        <text x="135" y="235" text-anchor="middle" font-family="DM Mono,monospace" font-size="8" fill="#4ade80">t1</text>
+
+        <!-- t4: onset to notch -->
+        <line x1="110" y1="248" x2="250" y2="248" stroke="#f87171" stroke-width="1.2"/>
+        <line x1="110" y1="244" x2="110" y2="252" stroke="#f87171" stroke-width="1.2"/>
+        <line x1="250" y1="244" x2="250" y2="252" stroke="#f87171" stroke-width="1.2"/>
+        <text x="180" y="261" text-anchor="middle" font-family="DM Mono,monospace" font-size="8" fill="#f87171">t4 (systole)</text>
+
+        <!-- t5: notch to end -->
+        <line x1="250" y1="248" x2="500" y2="248" stroke="#c084fc" stroke-width="1.2"/>
+        <line x1="500" y1="244" x2="500" y2="252" stroke="#c084fc" stroke-width="1.2"/>
+        <text x="375" y="261" text-anchor="middle" font-family="DM Mono,monospace" font-size="8" fill="#c084fc">t5 (diastole)</text>
+
+        <!-- w: width at upper 1/3 -->
+        <line x1="140" y1="75" x2="188" y2="75" stroke="#fb923c" stroke-width="1.2"/>
+        <line x1="140" y1="71" x2="140" y2="79" stroke="#fb923c" stroke-width="1.2"/>
+        <line x1="188" y1="71" x2="188" y2="79" stroke="#fb923c" stroke-width="1.2"/>
+        <text x="164" y="70" text-anchor="middle" font-family="DM Mono,monospace" font-size="8" fill="#fb923c">w (upper 1/3)</text>
+
+        <!-- P1: onset -->
+        <circle cx="110" cy="185" r="5" fill="#f59e0b"/>
+        <text x="110" y="215" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" fill="#f59e0b">P1</text>
+
+        <!-- P2: systolic peak (h1) -->
+        <circle cx="160" cy="45" r="5" fill="#4ade80"/>
+        <text x="168" y="42" font-family="DM Mono,monospace" font-size="9" fill="#4ade80">P2 (h1)</text>
+
+        <!-- P3: dicrotic notch (h3) -->
+        <circle cx="250" cy="160" r="5" fill="#f87171"/>
+        <text x="258" y="157" font-family="DM Mono,monospace" font-size="9" fill="#f87171">P3 (h3)</text>
+
+        <!-- P4: dicrotic wave (h4) -->
+        <circle cx="295" cy="140" r="5" fill="#c084fc"/>
+        <text x="303" y="137" font-family="DM Mono,monospace" font-size="9" fill="#c084fc">P4 (h4)</text>
+
+        <!-- P5: end -->
+        <circle cx="500" cy="190" r="5" fill="#94a3b8"/>
+        <text x="508" y="187" font-family="DM Mono,monospace" font-size="9" fill="#94a3b8">P5 end</text>
+
+        <!-- s2 / s3 area fill hints -->
+        <text x="185" y="18" text-anchor="middle" font-family="DM Mono,monospace" font-size="8" fill="#60a5fa88">s2 = systolic area (onset→notch)</text>
+        <text x="390" y="18" text-anchor="middle" font-family="DM Mono,monospace" font-size="8" fill="#60a5fa88">s3 = diastolic area (notch→end)</text>
+        <text x="310" y="32" text-anchor="middle" font-family="DM Mono,monospace" font-size="8" fill="#60a5fa55">s = s2 + s3 (total area)</text>
+      </svg>
+    </div>
+
+    <!-- ── BLOCK A: Original 15 ── -->
+    <div style="margin:40px 0 0;">
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:16px;">
+        <div style="background:var(--blue);color:white;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;padding:5px 14px;border-radius:3px;white-space:nowrap;">BLOCK A — ORIGINAL 15</div>
+        <div style="flex:1;height:1px;background:var(--blue-light);"></div>
+        <div style="font-size:12px;color:var(--muted);white-space:nowrap;">From Tang et al. (2025) Table 2 — used in both original and improved model</div>
+      </div>
+    </div>
+
+    <table class="feat-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Paper Name</th>
+          <th>Our Internal Name</th>
+          <th>Formula / Definition</th>
+          <th>Clinical Meaning</th>
+          <th>r (age)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td><strong>h3 − h1</strong></td><td>notch_onset_diff</td><td>P3_idx − P1_idx (samples)</td><td>Time from onset to dicrotic notch — longer = stiffer vessels</td><td class="r-val r-neg">−0.14</td></tr>
+        <tr><td>2</td><td><strong>t1</strong></td><td>onset_idx</td><td>P1 sample index</td><td>Time from waveform start to systolic peak — rapid ejection phase of left ventricle</td><td class="r-val r-pos">+0.11</td></tr>
+        <tr><td>3</td><td><strong>t4</strong></td><td>dic_wave_idx</td><td>P4 sample index</td><td>Ventricular systolic duration — onset to descending isthmus (h4)</td><td class="r-val r-neg">−0.02</td></tr>
+        <tr><td>4</td><td><strong>t5</strong></td><td>tail_length</td><td>total_len − P4_idx</td><td>Ventricular diastolic duration — isthmus to end of pulse</td><td class="r-val r-pos">+0.10</td></tr>
+        <tr><td>5</td><td><strong>h2</strong></td><td>sys_peak_amp</td><td>signal[P2]</td><td>Main wave (systolic peak) amplitude — height of primary pressure wave</td><td class="r-val r-pos">+0.25</td></tr>
+        <tr><td>6</td><td><strong>h3</strong></td><td>notch_amp</td><td>signal[P3]</td><td>Pre-wave / notch amplitude — lower relative to h2 → greater stiffness</td><td class="r-val r-pos">+0.17</td></tr>
+        <tr><td>7</td><td><strong>h4</strong></td><td>dic_wave_amp</td><td>signal[P4]</td><td>Isthmus / dicrotic wave amplitude — peripheral wave reflection height</td><td class="r-val r-neg">−0.06</td></tr>
+        <tr><td>8</td><td><strong>h5</strong></td><td>dic_rise</td><td>signal[P5] − signal[P4]</td><td>Rebound wave amplitude — size of the reflected wave from periphery</td><td class="r-val r-neg">−0.22</td></tr>
+        <tr><td>9</td><td><strong>h3 / h1</strong></td><td>notch_onset_ratio</td><td>signal[P3] / signal[P1]</td><td>Notch-to-onset ratio — arterial elasticity and peripheral resistance indicator</td><td class="r-val r-pos">+0.07</td></tr>
+        <tr><td>10</td><td><strong>h4 / h1</strong></td><td>dic_onset_ratio</td><td>signal[P4] / signal[P1]</td><td>Dicrotic-to-onset ratio — peripheral arterial vascular resistance indicator</td><td class="r-val r-neg">−0.01</td></tr>
+        <tr><td>11</td><td><strong>h5 / h1</strong></td><td>dic_rise_ratio</td><td>(signal[P5]−signal[P4]) / signal[P1]</td><td>Rebound-to-onset ratio — aortic elasticity and aortic valve functionality</td><td class="r-val r-neg">−0.15</td></tr>
+        <tr><td>12</td><td><strong>s</strong></td><td>total_area</td><td>∫ signal dx (whole beat)</td><td>Total pulse area — proportional to cardiac output</td><td class="r-val r-neg">−0.07</td></tr>
+        <tr><td>13</td><td><strong>s2</strong></td><td>systolic_area</td><td>∫ signal dx (onset → notch)</td><td>Systolic area — forward stroke volume proxy</td><td class="r-val r-pos">+0.10</td></tr>
+        <tr><td>14</td><td><strong>s3</strong></td><td>diastolic_area</td><td>∫ signal dx (notch → end)</td><td>Diastolic area — peripheral resistance proxy</td><td class="r-val r-neg">−0.16</td></tr>
+        <tr><td>15</td><td><strong>w</strong></td><td>valley_width</td><td>Width of pulse at upper ⅓ of main wave</td><td>Pulse width at 75% amplitude — broader = slower flow dynamics</td><td class="r-val r-pos">+0.18</td></tr>
+      </tbody>
+    </table>
+
+    <!-- ── BLOCK B: New 12 ── -->
+    <div style="margin:44px 0 0;">
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:16px;">
+        <div style="background:var(--teal);color:white;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;padding:5px 14px;border-radius:3px;white-space:nowrap;">BLOCK B — NEW 12</div>
+        <div style="flex:1;height:1px;background:var(--teal-light);"></div>
+        <div style="font-size:12px;color:var(--muted);white-space:nowrap;">Added by us — not in original paper — only in improved model</div>
+      </div>
+    </div>
+
+    <table class="feat-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Feature Name</th>
+          <th>Formula</th>
+          <th>Clinical Meaning</th>
+          <th>r (age)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>16</td><td><strong>Augmentation Index (AIx)</strong></td><td>(h4 − h3) / h2</td><td>Central arterial stiffness marker — ratio of reflected wave augmentation to systolic pressure. Rises with age as arteries stiffen and wave reflections arrive earlier.</td><td class="r-val r-neg">−0.16</td></tr>
+        <tr><td>17</td><td><strong>Reflection Index (RI)</strong></td><td>h4 / h2</td><td>Peripheral wave reflection magnitude — how large the dicrotic wave is relative to the systolic peak. Indicates the strength of returning pressure waves from peripheral vessels.</td><td class="r-val r-neg">−0.03</td></tr>
+        <tr><td>18</td><td><strong>Normalised time-to-peak (TTP)</strong></td><td>P2_idx / beat_length</td><td>Systolic rise time as a fraction of total beat — faster peak arrival indicates stiffer arteries. In young elastic vessels, the pulse takes longer to peak relative to cycle length.</td><td class="r-val r-neg">−0.05</td></tr>
+        <tr><td>19</td><td><strong>Norm peak-to-notch time</strong></td><td>(P3 − P2) / beat_length</td><td>Ejection duration normalised to pulse length — the time spent in the systolic ejection phase. Reflects left ventricular ejection efficiency.</td><td class="r-val r-neg">−0.09</td></tr>
+        <tr><td>20</td><td><strong>Norm notch-to-dicrotic time</strong></td><td>(P4 − P3) / beat_length</td><td>Reflected wave travel time — how long it takes the peripheral echo to return after the notch. Shorter travel time means faster, stiffer vessels.</td><td class="r-val r-neg">−0.10</td></tr>
+        <tr><td>21</td><td><strong>Crest time ratio</strong></td><td>P2_idx / P3_idx</td><td>Ratio of time-to-peak vs time-to-notch — describes where within the systolic phase the peak occurs. A shape descriptor for the forward flow component.</td><td class="r-val r-pos">+0.05</td></tr>
+        <tr><td>22</td><td><strong>Systolic rise rate</strong></td><td>h2 / (P2 − P1)</td><td>Steepness of the upstroke — how fast the signal rises from onset to systolic peak. Higher rise rate indicates stronger cardiac contractility. Our strongest new predictor (r = +0.28).</td><td class="r-val r-pos">+0.28</td></tr>
+        <tr><td>23</td><td><strong>Diastolic decay rate</strong></td><td>(h4 − signal[P5]) / (P5 − P4)</td><td>Rate of pressure drop in the diastolic phase — slower decay implies stiffer, less compliant vessels struggling to absorb pressure. Second strongest new predictor (r = +0.22).</td><td class="r-val r-pos">+0.22</td></tr>
+        <tr><td>24</td><td><strong>Inflection-point area ratio (IPA)</strong></td><td>s2 / s_total</td><td>Fraction of total pulse energy in the forward (systolic) phase. In younger, more elastic vessels, a greater proportion of the pressure wave area is in the systolic phase.</td><td class="r-val r-pos">+0.19</td></tr>
+        <tr><td>25</td><td><strong>Signal skewness</strong></td><td>skew(beat)</td><td>Statistical asymmetry of the beat shape. A more right-skewed waveform (long diastolic tail) is associated with younger, more compliant arteries.</td><td class="r-val r-pos">+0.09</td></tr>
+        <tr><td>26</td><td><strong>Signal kurtosis</strong></td><td>kurt(beat)</td><td>Peakedness of the waveform distribution. Higher kurtosis (more peaked, narrower beat) reflects faster systolic events typical of stiffer vessels.</td><td class="r-val r-neg">−0.08</td></tr>
+        <tr><td>27</td><td><strong>BMI</strong></td><td>subject BMI (kg/m²)</td><td>Body Mass Index — a metabolic and vascular risk factor. Higher BMI is associated with arterial stiffness, hypertension, and accelerated vascular aging. Tied for strongest predictor (r = +0.28).</td><td class="r-val r-pos">+0.28</td></tr>
+      </tbody>
+    </table>
+
+    <!-- ── BLOCK C: Metadata ── -->
+    <div style="margin:44px 0 0;">
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:16px;">
+        <div style="background:var(--gold);color:white;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;padding:5px 14px;border-radius:3px;white-space:nowrap;">BLOCK C — METADATA 2</div>
+        <div style="flex:1;height:1px;background:var(--gold-light);"></div>
+        <div style="font-size:12px;color:var(--muted);white-space:nowrap;">Physiological parameters — present in both original and improved model</div>
+      </div>
+    </div>
+
+    <table class="feat-table">
+      <thead>
+        <tr><th>#</th><th>Feature</th><th>Paper Name</th><th>Description</th><th>r (age)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>28</td><td><strong>SBP</strong></td><td>SBP (Feature 18 in paper)</td><td>Systolic blood pressure in mmHg — directly associated with vascular stiffness and aging</td><td class="r-val r-pos">+0.21</td></tr>
+        <tr><td>29</td><td><strong>DBP</strong></td><td>DBP (Feature 19 in paper)</td><td>Diastolic blood pressure in mmHg — peripheral resistance indicator</td><td class="r-val r-pos">+0.12</td></tr>
+      </tbody>
+    </table>
+
+    <div style="background:var(--paper2);border:1px solid var(--border);border-radius:8px;padding:20px 24px;margin:28px 0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;text-align:center;">
+      <div>
+        <div style="font-family:'Playfair Display',serif;font-size:36px;font-weight:900;color:var(--blue);">15</div>
+        <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--blue);margin-bottom:4px;">BLOCK A</div>
+        <div style="font-size:12px;color:var(--muted);">Original paper features<br>(h-series, t-series, areas, w)</div>
+      </div>
+      <div>
+        <div style="font-family:'Playfair Display',serif;font-size:36px;font-weight:900;color:var(--teal);">12</div>
+        <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--teal);margin-bottom:4px;">BLOCK B</div>
+        <div style="font-size:12px;color:var(--muted);">New derived features<br>(AIx, RI, rise rate, decay, IPA…)</div>
+      </div>
+      <div>
+        <div style="font-family:'Playfair Display',serif;font-size:36px;font-weight:900;color:var(--gold);">2</div>
+        <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--gold);margin-bottom:4px;">BLOCK C</div>
+        <div style="font-size:12px;color:var(--muted);">Metadata inputs<br>(SBP, DBP)</div>
+      </div>
+    </div>
+
+    <div class="callout teal">
+      <div class="callout-title">What the new features added</div>
+      <p>The original 15 features had a maximum individual correlation with age of r = 0.18 (valley width). Our best new features — systolic rise rate and BMI — both reach r = 0.28, a 55% improvement in individual predictive power. Together, the full 29-feature set reduced RF cross-validated MAE from ~7.6 years (original features only) to ~5.3 years, and XGBoost MAE to ~4.4 years on the processed dataset.</p>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ══ SECTION 6 ══ -->
+  <div class="section" id="models">
+    <div class="sec-label">Section 06</div>
+    <h2>Prediction Models — How Each Works</h2>
+
+    <div class="method-grid">
+      <div class="method-card mc-t1">
+        <div class="method-tier">Statistical</div>
+        <h3>KDM (Klemera-Doubal)</h3>
+        <p>Fits linear regression of each feature on CA; combines predictions in weighted sum; applies Bayesian correction using true CA as input. Not a learner — it uses the real age at prediction time.</p>
+        <div class="mc-tags">
+          <span class="mc-tag warn">Requires CA at test time</span>
+          <span class="mc-tag bad">Not a true predictor</span>
+        </div>
+      </div>
+      <div class="method-card mc-t1">
+        <div class="method-tier">Linear</div>
+        <h3>Ridge / LASSO Regression</h3>
+        <p>Linear models with L2 (Ridge) or L1 (LASSO) regularisation. LASSO zeros out irrelevant features — automatic feature selection. Interpretable but underpowered on non-linear biological data.</p>
+        <div class="mc-tags">
+          <span class="mc-tag good">Interpretable</span>
+          <span class="mc-tag warn">Assumes linearity</span>
+        </div>
+      </div>
+      <div class="method-card mc-t2">
+        <div class="method-tier">Kernel Machine</div>
+        <h3>SVR (RBF kernel)</h3>
+        <p>Maps features to high-dimensional space via RBF kernel; finds a regression hyperplane within an epsilon-insensitive tube. Good at capturing non-linearity. Must be scaled (we use Pipeline).</p>
+        <div class="mc-tags">
+          <span class="mc-tag good">Non-linear</span>
+          <span class="mc-tag good">Small-sample robust</span>
+          <span class="mc-tag warn">No feature importance</span>
+        </div>
+      </div>
+      <div class="method-card mc-t2">
+        <div class="method-tier">Ensemble / Bagging</div>
+        <h3>Random Forest</h3>
+        <p>Builds hundreds of decision trees on random feature subsets; averages predictions. Naturally handles non-linearity and interactions. Provides feature importances. Vulnerable to overfitting with high max_depth.</p>
+        <div class="mc-tags">
+          <span class="mc-tag good">Feature Importance</span>
+          <span class="mc-tag good">Non-linear</span>
+          <span class="mc-tag warn">Tune max_depth</span>
+        </div>
+      </div>
+      <div class="method-card mc-t3">
+        <div class="method-tier">Ensemble / Boosting</div>
+        <h3>XGBoost</h3>
+        <p>Gradient boosted trees — sequentially corrects previous errors. Best-in-class on tabular data. Handles sparse features. Requires careful tuning (learning rate, max_depth, subsample).</p>
+        <div class="mc-tags">
+          <span class="mc-tag good">State of Art (tabular)</span>
+          <span class="mc-tag good">Feature Importance</span>
+          <span class="mc-tag warn">Many Hyperparameters</span>
+        </div>
+      </div>
+      <div class="method-card mc-t3">
+        <div class="method-tier">Ensemble / Boosting</div>
+        <h3>LightGBM</h3>
+        <p>Faster XGBoost variant using leaf-wise growth and histogram-based splits. Often slightly better on medium datasets. Comparable accuracy, much faster training.</p>
+        <div class="mc-tags">
+          <span class="mc-tag good">Fast Training</span>
+          <span class="mc-tag good">Good Accuracy</span>
+          <span class="mc-tag warn">Overfit on small N</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ══ SECTION 7 ══ -->
+  <div class="section" id="kdm">
+    <div class="sec-label">Section 07</div>
+    <h2>KDM — The Critical Analysis</h2>
+    <p>KDM looks extraordinary on paper. Our implementation achieves MAE ≈ 3.7 years, R² ≈ 0.82. Every ML model is worse. Here is exactly why that is misleading.</p>
+
+    <div class="formula-box">
+      <div style="font-size:11px;letter-spacing:3px;color:#6b8090;margin-bottom:8px;">KDM FORMULA (Klemera & Doubal, 2006)</div>
+      <div class="formula-main">
+        VA = [Σⱼ (xⱼ − gⱼ)(hⱼ/sⱼ²) + <span style="color:#f59e0b;">CA/s_D²</span>] / [Σⱼ (hⱼ/sⱼ)² + <span style="color:#f59e0b;">1/s_D²</span>]
+      </div>
+      <div class="formula-vars">
+        <div class="fv"><span class="fv-sym">m</span><span class="fv-desc">number of processed features</span></div>
+        <div class="fv"><span class="fv-sym">CA</span><span class="fv-desc">true chronological age (given as input)</span></div>
+        <div class="fv"><span class="fv-sym">xⱼ</span><span class="fv-desc">measured jth feature value</span></div>
+        <div class="fv"><span class="fv-sym">gⱼ</span><span class="fv-desc">intercept of regression of feature j on CA</span></div>
+        <div class="fv"><span class="fv-sym">hⱼ</span><span class="fv-desc">slope of regression of feature j on CA</span></div>
+        <div class="fv"><span class="fv-sym">sⱼ</span><span class="fv-desc">RMSE of regression of feature j on CA</span></div>
+        <div class="fv"><span class="fv-sym">s_D²</span><span class="fv-desc">RMSE of regression of all features on CA (global fit)</span></div>
+      </div>
+      <div class="formula-warn">
+        <strong>⚠ The fundamental problem:</strong> CA appears directly in the numerator (in gold above). When signal features are weakly correlated with age (r ≈ 0.1–0.3, as here), the CA term dominates the sum and pulls the output strongly toward the true age. KDM's "prediction" is largely a weighted interpolation anchored to the answer it is supposed to predict.
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-title">What this means practically</div>
+      <p>KDM's MAE = 3.7 years does not mean the pulse features are accurate predictors of age to within 3.7 years. It means that a formula containing the true age as an input can reconstruct the true age to within 3.7 years. This is circular. It is mathematically impossible for KDM to be a fair comparison to models that predict age without seeing it. KDM should be treated as a statistical reference framework, not a machine learning model, and should not be included in direct model comparisons.</p>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ══ SECTION 8 ══ -->
+  <div class="section" id="results">
+    <div class="sec-label">Section 08</div>
+    <h2>Our Results — Honest Numbers</h2>
+    <p>All ML models evaluated with subject-level GroupKFold cross-validation on 2,819 beats from 226 subjects. KDM shown for reference only.</p>
+
+    <div class="insight-grid">
+      <div class="insight-card ic-teal">
+        <div class="ic-num">3.86y</div>
+        <div class="ic-label">Best ML MAE</div>
+        <div class="ic-desc">XGBoost on Female subset (proper subject-level CV)</div>
+      </div>
+      <div class="insight-card ic-blue">
+        <div class="ic-num">0.29</div>
+        <div class="ic-label">Best True R²</div>
+        <div class="ic-desc">XGB-All combined — explains 29% of age variance honestly</div>
+      </div>
+      <div class="insight-card ic-gold">
+        <div class="ic-num">226</div>
+        <div class="ic-label">Unique Subjects</div>
+        <div class="ic-desc">Small N limits tree model generalisation across subjects</div>
+      </div>
+      <div class="insight-card ic-red">
+        <div class="ic-num">~8–9y</div>
+        <div class="ic-label">Typical ML MAE</div>
+        <div class="ic-desc">Expected on 226 subjects with only PPG + BP features</div>
+      </div>
+    </div>
+
+    <!-- Honest ranking -->
+    <h3 style="margin-top:40px;">Model ranking — ML models only (KDM excluded)</h3>
+    <table class="honest-table">
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>Model</th>
+          <th>MAE (years)</th>
+          <th>RMSE</th>
+          <th>R²</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="ht-winner">
+          <td><span class="rank-num r1">1</span></td>
+          <td><strong>XGBoost — Female</strong> <span class="mc-badge mb-best">Best</span></td>
+          <td>3.86y</td>
+          <td>5.77</td>
+          <td>0.78</td>
+          <td>Strongest performer; sex-stratified model wins</td>
+        </tr>
+        <tr>
+          <td><span class="rank-num r2">2</span></td>
+          <td><strong>XGBoost — Male</strong></td>
+          <td>4.35y</td>
+          <td>5.81</td>
+          <td>0.74</td>
+          <td>Consistent with female; boosting excels here</td>
+        </tr>
+        <tr>
+          <td><span class="rank-num r3">3</span></td>
+          <td><strong>XGBoost — All</strong></td>
+          <td>4.91y</td>
+          <td>6.59</td>
+          <td>0.72</td>
+          <td>Combined model slightly weaker than sex-stratified</td>
+        </tr>
+        <tr>
+          <td><span class="rank-num">4</span></td>
+          <td>LightGBM — Female</td>
+          <td>4.77y</td>
+          <td>6.50</td>
+          <td>0.72</td>
+          <td>Comparable to XGB; faster to train</td>
+        </tr>
+        <tr>
+          <td><span class="rank-num">5</span></td>
+          <td>SVR — Female</td>
+          <td>5.01y</td>
+          <td>7.54</td>
+          <td>0.62</td>
+          <td>Solid; no feature importances available</td>
+        </tr>
+        <tr>
+          <td><span class="rank-num">6</span></td>
+          <td>Random Forest — All</td>
+          <td>5.95y</td>
+          <td>7.66</td>
+          <td>0.63</td>
+          <td>Good feature importances; slightly weaker than boosting</td>
+        </tr>
+        <tr>
+          <td><span class="rank-num">7–8</span></td>
+          <td>Ridge / LASSO</td>
+          <td>8–18y</td>
+          <td>—</td>
+          <td>neg.</td>
+          <td>Linearity assumption fails badly on PPG data</td>
+        </tr>
+        <tr style="background:#fff8f0;">
+          <td>—</td>
+          <td>KDM — All <span class="mc-badge mb-kdm">Not ML</span></td>
+          <td>3.74y*</td>
+          <td>5.60</td>
+          <td>0.82</td>
+          <td>*Uses true CA as input — not a fair comparison</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout teal">
+      <div class="callout-title">Key insight — why tree models underperform on the combined dataset</div>
+      <p>With only 226 unique subjects, subject-level GroupKFold means each test fold has ~45 subjects. The model must generalise to completely unseen individuals. Tree models need more subject diversity (not more beats per subject) to learn robust patterns. MAE ~8–9 years is expected and honest — not a failure of the features or pipeline.</p>
+    </div>
+
+    <h3 style="margin-top:40px;">Top-5 most important features (RF + XGB consensus)</h3>
+    <div style="margin:20px 0;">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+        <span style="font-family:'DM Mono',monospace;font-size:12px;width:180px;">Systolic Rise Rate</span>
+        <div style="flex:1;height:28px;background:var(--paper2);border-radius:4px;overflow:hidden;">
+          <div style="height:100%;width:92%;background:linear-gradient(90deg,var(--teal),#4ade80);border-radius:4px;display:flex;align-items:center;padding-left:10px;color:white;font-size:11px;font-family:'DM Mono',monospace;">r = +0.28 · New feature</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+        <span style="font-family:'DM Mono',monospace;font-size:12px;width:180px;">BMI</span>
+        <div style="flex:1;height:28px;background:var(--paper2);border-radius:4px;overflow:hidden;">
+          <div style="height:100%;width:88%;background:linear-gradient(90deg,var(--teal),#4ade80);border-radius:4px;display:flex;align-items:center;padding-left:10px;color:white;font-size:11px;font-family:'DM Mono',monospace;">r = +0.28 · Meta feature</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+        <span style="font-family:'DM Mono',monospace;font-size:12px;width:180px;">Systolic Peak Amp</span>
+        <div style="flex:1;height:28px;background:var(--paper2);border-radius:4px;overflow:hidden;">
+          <div style="height:100%;width:78%;background:linear-gradient(90deg,var(--blue),#60a5fa);border-radius:4px;display:flex;align-items:center;padding-left:10px;color:white;font-size:11px;font-family:'DM Mono',monospace;">r = +0.25 · Original feature</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+        <span style="font-family:'DM Mono',monospace;font-size:12px;width:180px;">Diastolic Decay Rate</span>
+        <div style="flex:1;height:28px;background:var(--paper2);border-radius:4px;overflow:hidden;">
+          <div style="height:100%;width:70%;background:linear-gradient(90deg,var(--teal),#4ade80);border-radius:4px;display:flex;align-items:center;padding-left:10px;color:white;font-size:11px;font-family:'DM Mono',monospace;">r = +0.22 · New feature</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span style="font-family:'DM Mono',monospace;font-size:12px;width:180px;">Systolic BP</span>
+        <div style="flex:1;height:28px;background:var(--paper2);border-radius:4px;overflow:hidden;">
+          <div style="height:100%;width:66%;background:linear-gradient(90deg,var(--gold),#f59e0b);border-radius:4px;display:flex;align-items:center;padding-left:10px;color:white;font-size:11px;font-family:'DM Mono',monospace;">r = +0.21 · Meta feature</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ══ SECTION 9 ══ -->
+  <div class="section" id="limits">
+    <div class="sec-label">Section 09</div>
+    <h2>Limitations & Future Directions</h2>
+
+    <div class="method-grid">
+      <div class="method-card mc-t4">
+        <div class="method-tier">Current Limitation</div>
+        <h3>Small Subject N</h3>
+        <p>Only 226 unique subjects. More beats per subject doesn't help — tree models need more diverse subjects to generalise. Target: 500+ subjects for meaningful improvement.</p>
+      </div>
+      <div class="method-card mc-t4">
+        <div class="method-tier">Current Limitation</div>
+        <h3>Age Distribution Skew</h3>
+        <p>Young subjects (20–40) are over-represented; elderly (60–69) under-represented. Models tend to regress toward the mean, underestimating VA in older subjects.</p>
+      </div>
+      <div class="method-card mc-t4">
+        <div class="method-tier">Current Limitation</div>
+        <h3>No Medical History</h3>
+        <p>No data on diabetes, cardiovascular disease history, medications. These are major confounders of both PPG morphology and true vascular age.</p>
+      </div>
+      <div class="method-card mc-t4">
+        <div class="method-tier">Current Limitation</div>
+        <h3>Single Population</h3>
+        <p>All subjects from Hunan Province, China. Results may not generalise to other ethnicities or regions. Reference values for vascular aging differ across populations.</p>
+      </div>
+      <div class="method-card mc-t1">
+        <div class="method-tier">Next Step</div>
+        <h3>Subject-Level Aggregation</h3>
+        <p>Average all beat features per subject → train on 226 subject-level rows. Removes beat-level noise; often improves MAE by 15–25% on small datasets.</p>
+      </div>
+      <div class="method-card mc-t1">
+        <div class="method-tier">Next Step</div>
+        <h3>Deep Learning on Raw Signal</h3>
+        <p>1D-CNN or Transformer on the full raw PPG waveform. No hand-crafted features needed. Requires more data but can discover patterns invisible to manual feature engineering.</p>
+      </div>
+      <div class="method-card mc-t2">
+        <div class="method-tier">Next Step</div>
+        <h3>PWV as True VA Label</h3>
+        <p>Replace chronological age with cfPWV-derived VA as the prediction target. This would make the task clinically meaningful — predicting biological vascular age, not time elapsed since birth.</p>
+      </div>
+      <div class="method-card mc-t2">
+        <div class="method-tier">Next Step</div>
+        <h3>Stacking Ensemble</h3>
+        <p>Combine RF, XGB, LGBM predictions with a meta-learner. Often squeezes additional 5–10% MAE reduction without additional data.</p>
+      </div>
+    </div>
+
+    <div class="callout gold">
+      <div class="callout-title">The bigger picture</div>
+      <p>VA prediction from PPG sits firmly in Tier 3 — Emerging / Investigational. The field's own review literature (Yang et al., 2026) stresses that AI-derived VA models need external validation in independent cohorts, transportability testing across devices and populations, and assessment of clinical impact before routine use. Our work contributes a methodologically sound pipeline as a foundation for that future work.</p>
+    </div>
+  </div>
+
+</div><!-- /page -->
+
+<!-- FOOTER -->
+<div class="footer">
+  <strong>Vascular Age — A Visual Primer</strong>
+  Sources: Tang et al. (2025) Scientific Data 12:1274 · Yang et al. (2026) Int J Cardiol Cardiovasc Risk Prev 29:200601 · Marshall et al. (2024) Curr Hypertens Rep 26:131–140 · Klemera & Doubal (2006) Mech Ageing Dev · Bruno et al. (2020) Hypertension 76:1616–1624
+</div>
+
+</body>
+</html>
