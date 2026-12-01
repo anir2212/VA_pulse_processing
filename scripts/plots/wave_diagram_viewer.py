@@ -14,12 +14,12 @@ from collections import defaultdict
 
 
 # Path to your JSON file
-JSON_PATH1 = "output/pwdb_processed.json"
+JSON_PATH1 = "Post-Processing_DataSet.json"
 JSON_PATH2 = "Original_Dataset-2.json"
 
 # Output PDFs
-OUTPUT_PDF = "simulated_waveforms.pdf"
-OUTPUT_PDF_BY_PATIENT = "signal_wave_diagrams_by_patient.pdf"
+OUTPUT_PDF = "Post_processing_waveforms.pdf"
+OUTPUT_PDF_BY_PATIENT = "Post_processing_waveforms_by_patient.pdf"
 
 
 def get_patient_id(signal_id):
@@ -45,7 +45,7 @@ def main():
         signal_id = record["signal_id"]
 
 
-        signal = record["signal_normalised"]
+        signal = record["signal_Normalized"]
         
 
         # Create waveform plot
@@ -120,7 +120,7 @@ def generate_by_patient():
         plt.figure(figsize=(7, 3.5))
         offset = 0
         for record in records:
-            signal = record["signal_normalised"]
+            signal = record["signal_Normalized"]
             x = range(offset, offset + len(signal))
             plt.plot(x, signal, label=record["signal_id"])
             offset += len(signal)

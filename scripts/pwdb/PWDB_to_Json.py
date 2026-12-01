@@ -199,7 +199,7 @@ def extract_wave_from_struct_array(struct_array, field_name):
     return result
 
 
-def extract_v5(data, max_subjects=None, age_filter=None):
+def extract_v5(data, max_subjects=None, age_filter=None, site="Radial"):
     """
     Extract fields from scipy-loaded MATLAB v5 struct.
 
@@ -208,7 +208,8 @@ def extract_v5(data, max_subjects=None, age_filter=None):
         data.waves         — mat_struct  containing waveform fields
         data.haemods       — ndarray shape (4374,) of mat_structs, one per subject
         data.haemods[i].age, .SBP_b, .PWV_cf etc  — per-subject scalar values
-        data.waves.P_Radial — ndarray shape (n_samples, 4374) or (4374, n_samples)
+        data.waves.P_<site> — ndarray shape (n_samples, 4374) or (4374, n_samples)
+          e.g. P_Radial (radial artery, wrist) or P_Digital (finger)
     """
 
     # ── Unwrap top-level struct ────────────────────────────────
@@ -224,21 +225,23 @@ def extract_v5(data, max_subjects=None, age_filter=None):
         p_fields = [f for f in waves._fieldnames if f.startswith("P_")]
         print(f"  Available P_ wave fields: {p_fields}")
 
-    # ── Radial pressure waveforms ──────────────────────────────
-    # waves.P_Radial is a 2D array (n_samples × n_subjects) or (n_subjects × n_samples)
+    # ── Pressure waveforms at the requested site ────────────────
+    # waves.P_<site> is a 2D array (n_samples × n_subjects) or (n_subjects × n_samples)
     P_raw = None
-    for candidate in ["P_Radial", "P_radial", "P_Radial_l",
-                       "P_Radial_r", "P_radial_l", "P_radial_r"]:
+    candidates = [f"P_{site}", f"P_{site.lower()}",
+                  f"P_{site}_l", f"P_{site}_r",
+                  f"P_{site.lower()}_l", f"P_{site.lower()}_r"]
+    for candidate in candidates:
         if hasattr(waves, candidate):
             P_raw = np.array(getattr(waves, candidate))
             print(f"  P_raw raw shape before any transpose: {P_raw.shape}")
-            print(f"  Using radial pressure field: '{candidate}'  "
+            print(f"  Using '{site}' pressure field: '{candidate}'  "
                   f"raw shape={P_raw.shape}")
             break
     if P_raw is None:
         available = waves._fieldnames if hasattr(waves, "_fieldnames") else "unknown"
         raise AttributeError(
-            f"Cannot find radial pressure field.\n"
+            f"Cannot find '{site}' pressure field (tried {candidates}).\n"
             f"Available wave fields: {available}\n"
             f"Run --explore to inspect your file."
         )
@@ -256,7 +259,7 @@ def extract_v5(data, max_subjects=None, age_filter=None):
     onset_times = None
     try:
         ot = unwrap_struct(waves.onset_times)
-        ot_raw = getattr(ot, "P_Radial")
+        ot_raw = getattr(ot, f"P_{site}")
         print(f"  ot_raw type: {type(ot_raw)}")
         print(f"  ot_raw shape: {np.array(ot_raw).shape}")
         print(f"  ot_raw[0]: {ot_raw[0]}")
@@ -314,7 +317,7 @@ def extract_v5(data, max_subjects=None, age_filter=None):
     }
 
 
-def extract_hdf5(data, max_subjects=None, age_filter=None):
+def extract_hdf5(data, max_subjects=None, age_filter=None, site="Radial"):
     """Extract fields from h5py-loaded MATLAB v7.3 file."""
     import h5py
 
@@ -322,17 +325,18 @@ def extract_hdf5(data, max_subjects=None, age_filter=None):
     fs = int(np.array(waves["fs"]).flatten()[0])
     print(f"  Sampling frequency: {fs} Hz")
 
-    # Find radial pressure field
+    # Find pressure field at the requested site
     P_raw = None
-    for candidate in ["P_Radial", "P_radial", "P_Radial_l", "P_Radial_r"]:
+    for candidate in [f"P_{site}", f"P_{site.lower()}",
+                       f"P_{site}_l", f"P_{site}_r"]:
         if candidate in waves:
             P_raw = np.array(waves[candidate]).T   # HDF5 is column-major
-            print(f"  Found radial pressure as: {candidate}")
+            print(f"  Found '{site}' pressure as: {candidate}")
             break
     if P_raw is None:
         wave_keys = [k for k in waves.keys() if k.startswith("P_")]
         raise KeyError(
-            f"Cannot find radial pressure. Available P_ fields: {wave_keys}"
+            f"Cannot find '{site}' pressure. Available P_ fields: {wave_keys}"
         )
 
     if P_raw.shape[0] > P_raw.shape[1]:
@@ -355,7 +359,7 @@ def extract_hdf5(data, max_subjects=None, age_filter=None):
     onset_times = None
     try:
         ot = data["waves"]["onset_times"]
-        for candidate in ["Radial", "P_Radial", "radial"]:
+        for candidate in [site, f"P_{site}", site.lower()]:
             if candidate in ot:
                 onset_times = np.array(ot[candidate])
                 break
@@ -657,6 +661,9 @@ def main():
                         help="Write .jsonl (one record per line) instead of JSON array")
     parser.add_argument("--max_cycles", type=int, default=10,
                         help="Max pulse cycles per subject (default: 10)")
+    parser.add_argument("--site", type=str, default="Radial",
+                        help="PWDB measurement site to extract, e.g. Radial "
+                             "(wrist) or Digital (finger). Default: Radial")
 
     args = parser.parse_args()
 
@@ -671,9 +678,9 @@ def main():
     # ── Extract ───────────────────────────────────────────────
     print("\nExtracting fields...")
     if fmt == "v5":
-        extracted = extract_v5(data, args.max_subjects, args.age_filter)
+        extracted = extract_v5(data, args.max_subjects, args.age_filter, args.site)
     else:
-        extracted = extract_hdf5(data, args.max_subjects, args.age_filter)
+        extracted = extract_hdf5(data, args.max_subjects, args.age_filter, args.site)
 
     # ── Build records ─────────────────────────────────────────
     print("\nBuilding JSON records...")
@@ -691,9 +698,10 @@ def main():
 
     suffix = f"_age{args.age_filter}" if args.age_filter else ""
     n_sfx  = f"_n{args.max_subjects}" if args.max_subjects else ""
+    site_sfx = "" if args.site.lower() == "radial" else f"_{args.site.lower()}"
 
-    raw_name  = f"pwdb_raw{suffix}{n_sfx}"
-    proc_name = f"pwdb_processed{suffix}{n_sfx}"
+    raw_name  = f"pwdb_raw{site_sfx}{suffix}{n_sfx}"
+    proc_name = f"pwdb_processed{site_sfx}{suffix}{n_sfx}"
 
     save_fn = save_jsonl if args.jsonl else save_json
     ext     = ".jsonl"  if args.jsonl else ".json"

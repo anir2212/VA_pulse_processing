@@ -4,3 +4,5 @@
 *.pdf
 *.mat
 *.csv
+__pycache__/
+*.pyc
